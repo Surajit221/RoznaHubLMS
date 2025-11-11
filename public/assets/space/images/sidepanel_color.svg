@@ -1,0 +1,19 @@
+<svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="13" cy="13" r="13" fill="url(#paint0_radial_1_3999)"/>
+<circle cx="13" cy="13" r="13" fill="url(#paint1_radial_1_3999)"/>
+<defs>
+<radialGradient id="paint0_radial_1_3999" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(21.97 29.51) rotate(-115.776) scale(35.4558 52.7364)">
+<stop offset="0.24392" stop-color="#FF1B90"/>
+<stop offset="0.436673" stop-color="#F80261"/>
+<stop offset="0.688476" stop-color="#ED00C0"/>
+<stop offset="0.776787" stop-color="#C500E9"/>
+<stop offset="0.893155" stop-color="#7017FF"/>
+</radialGradient>
+<radialGradient id="paint1_radial_1_3999" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(9.425 25.103) rotate(-57.4396) scale(15.3626 15.9793)">
+<stop stop-color="#FFD600"/>
+<stop offset="0.484375" stop-color="#FF6930"/>
+<stop offset="0.734375" stop-color="#FE3B36"/>
+<stop offset="1" stop-color="#FE3B36" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

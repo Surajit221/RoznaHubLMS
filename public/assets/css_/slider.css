@@ -1,0 +1,90 @@
+.recomendation-slider-wrapper {
+  margin-bottom: 23px;
+}
+.recomendation-slider-wrapper .box {
+  padding: 10px 15px;
+  background-color: #FFFFFF;
+  border: 1px solid #D1DDFF;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 400;
+  color: #203864;
+}
+.recomendation-slider-wrapper .box .box-icon img {
+  width: 52px;
+  min-width: 52px;
+  margin-right: 5px;
+}
+.recomendation-slider-wrapper .collection-box {
+  margin-right: 15px;
+}
+.recomendation-slider-wrapper .content-slider .slick-list {
+  position: relative;
+}
+.recomendation-slider-wrapper .content-slider .slick-list::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 100%;
+  top: 0;
+  right: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  z-index: 10;
+}
+.recomendation-slider-wrapper .content-slider .slick-arrow:hover {
+  background-color: #203864;
+}
+.recomendation-slider-wrapper .content-slider .content-slider-prev {
+  position: absolute;
+  top: 17px;
+  left: -14px;
+  z-index: 2;
+  width: 37px;
+  height: 37px;
+  background-color: #A0A3BD;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.recomendation-slider-wrapper .content-slider .content-slider-prev img {
+  width: 8px;
+}
+.recomendation-slider-wrapper .content-slider .content-slider-next {
+  position: absolute;
+  top: 17px;
+  right: -14px;
+  z-index: 2;
+  width: 37px;
+  height: 37px;
+  background-color: #A0A3BD;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.recomendation-slider-wrapper .content-slider .content-slider-next img {
+  width: 8px;
+  transform: rotate(180deg);
+}
+.recomendation-slider-wrapper .content-slider .slick-list {
+  clip-path: unset;
+  overflow: hidden;
+}
+.recomendation-slider-wrapper .slick-list {
+  clip-path: inset(-100vw -100vw -100vw 0);
+  overflow: visible;
+}
+
+@media (max-width: 991px) {
+  .recomendation-slider-wrapper .content-slider .slick-list::before {
+    display: none;
+  }
+  .recomendation-slider-wrapper .content-slider .slick-arrow {
+    display: none !important;
+  }
+}/*# sourceMappingURL=slider.css.map */

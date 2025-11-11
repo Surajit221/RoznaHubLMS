@@ -1,0 +1,24 @@
+<svg width="1440" height="388" viewBox="0 0 1440 388" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_852_1059)">
+<mask id="path-1-inside-1_852_1059" fill="white">
+<path d="M0 0H1440V388H0V0Z"/>
+</mask>
+<path d="M0 0H1440V388H0V0Z" fill="#192136"/>
+<rect x="-300" y="-61.832" width="251" height="847" transform="rotate(-37.3186 -300 -61.832)" fill="#467EFF" fill-opacity="0.04"/>
+<rect x="1479.62" y="-230.628" width="251" height="847" transform="rotate(30 1479.62 -230.628)" fill="#467EFF" fill-opacity="0.04"/>
+<g filter="url(#filter0_f_852_1059)">
+<ellipse cx="1183.5" cy="684" rx="358.5" ry="360" fill="#3C77FF" fill-opacity="0.04"/>
+</g>
+</g>
+<path d="M0 1H1440V-1H0V1Z" fill="#192136" mask="url(#path-1-inside-1_852_1059)"/>
+<defs>
+<filter id="filter0_f_852_1059" x="759" y="258" width="849" height="852" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="33" result="effect1_foregroundBlur_852_1059"/>
+</filter>
+<clipPath id="clip0_852_1059">
+<path d="M0 0H1440V388H0V0Z" fill="white"/>
+</clipPath>
+</defs>
+</svg>

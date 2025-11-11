@@ -1,0 +1,176 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Gilroy", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #203864;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Reset form elements */
+input,
+button,
+textarea,
+select {
+  outline: none;
+  border: none;
+  background: none;
+}
+
+*:focus {
+  box-shadow: none !important;
+}
+
+.wrapper {
+  background: #F8FAFF;
+}
+
+.btn-section {
+  margin-top: 15px;
+}
+
+.btn-download {
+  padding: 20px;
+  border-radius: 10px;
+  background: #F5772D;
+  color: #FFFFFF;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.quiz-heading-title {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: 0em;
+  text-align: left;
+  color: #1C3259;
+  padding-top: 130px;
+}
+
+.quiz-heading-title span {
+  font-weight: 700;
+}
+
+.quiz-date {
+  font-size: 25px;
+  font-weight: 500;
+  color: #8F8F8F;
+  margin-bottom: 0;
+}
+
+.question-card {
+  background: #FFFFFF;
+  padding: 12px;
+}
+
+.question-card-head {
+  background: #F8F8F8;
+  padding: 28px;
+}
+
+.label-heading {
+  font-size: 25px;
+  font-weight: 500;
+  color: #000000;
+  margin-bottom: 0;
+}
+
+.label-heading span {
+  font-size: 30px;
+  font-weight: 500;
+  color: #1C3259;
+}
+
+.fix {
+  font-weight: 700;
+  max-width: 405px;
+  overflow: hidden;
+}
+
+hr {
+  height: 1px;
+  background-color: #000000;
+}
+
+.qustion-item {
+  padding: 28px;
+}
+
+.question-title,
+.option-item {
+  font-size: 25px;
+  font-weight: 400;
+  color: #000000;
+}
+
+.question-title {
+
+  margin-bottom: 15px;
+}
+
+.question-title span {
+  font-weight: 500;
+}
+
+.custom-form {
+  display: flex;
+  align-items: center;
+}
+
+.option-input {
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+  border-radius: 0 !important;
+}
+
+.option-input:checked {
+  background-color: #203a5f;
+  border-color: #203a5f;
+}
+
+.answer-card {
+  background: #FFFFFF;
+  padding: 40px;
+  min-height: 345px;
+}
+
+.answer-title {
+  font-size: 30px;
+  font-weight: 500;
+  color: #000;
+  text-align: center;
+}
+
+.answer-item {
+  font-size: 25px;
+  font-weight: 500;
+  color: #000000;
+  min-width: 78px;
+  margin-bottom: 15px;
+}
+
+@media only screen and (min-width: 991px) {
+  .wrapper {
+    padding: 35px;
+  }
+}
+
+@media only screen and (max-width: 990px) {
+  .wrapper {
+    padding: 35px 0;
+  }
+
+  .fix {
+    max-width: 285px;
+  }
+}

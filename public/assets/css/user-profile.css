@@ -1,0 +1,178 @@
+.profile-tab-wrapper .product-list-tab {
+  padding: 11px 46px;
+  border-radius: 10px;
+}
+.profile-tab-wrapper .product-list-tab .nav-item:not(:last-child) {
+  margin-right: 20px;
+}
+.profile-tab-wrapper .product-list-content .quizzes-wrapper .quizzes-icon {
+  text-align: center;
+}
+.profile-tab-wrapper .product-list-content .quizzes-wrapper .quizzes-text {
+  margin-bottom: 30px;
+}
+.profile-tab-wrapper .product-list-content .quizzes-wrapper .quizzes-text p {
+  font-size: 18px;
+  line-height: 27px;
+  font-weight: 500;
+  color: #A0A3BD;
+  margin-bottom: 0;
+  text-align: center;
+}
+.profile-tab-wrapper .product-list-content .quizzes-wrapper .button-wrapper {
+  text-align: center;
+}
+.profile-tab-wrapper .product-list-content .quizzes-wrapper .button-wrapper .btn-ternary {
+  position: relative;
+}
+
+.edit-profile-tab-wrapper .product-list-tab {
+  margin-bottom: 24px !important;
+}
+.edit-profile-tab-wrapper .product-list-content .profile-content-wrapper {
+  padding: 31px 35px;
+  background-color: #FFFFFF;
+  border-radius: 20px;
+}
+.edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .inputwi-wrapper .form-label {
+  color: #636363;
+}
+.edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .inputwi-wrapper .form-control {
+  padding: 18px 20px;
+  font-size: 18px;
+  line-height: 21px;
+  font-weight: 500;
+  resize: none;
+}
+.edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .inputwi-wrapper .form-control::placeholder {
+  font-size: 18px;
+  font-weight: 21px;
+  font-weight: 500;
+  color: #A0A3BD;
+}
+.edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .inputwi-wrapper .form-control.bio-textarea {
+  margin-bottom: 9px;
+}
+.edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .inputwi-wrapper .bio-text-info {
+  font-size: 18px;
+  line-height: 21px;
+  font-weight: 500;
+  color: #A0A3BD;
+  text-align: right;
+}
+.edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .form-right .uplaod-img {
+  margin-bottom: 13px;
+}
+.edit-profile-tab-wrapper .product-list-content .change-password-content-wrapper {
+  padding: 50px 37px;
+  background-color: #FFFFFF;
+  border-radius: 20px;
+}
+.edit-profile-tab-wrapper .product-list-content .change-password-content-wrapper .inputwi-wrapper .input-container {
+  margin-bottom: 7px;
+}
+.edit-profile-tab-wrapper .product-list-content .change-password-content-wrapper .inputwi-wrapper .form-control {
+  padding: 18px 20px;
+  font-size: 18px;
+  line-height: 21px;
+  font-weight: 500;
+}
+
+.customer-profile-tab-wrapper .product-list-tab {
+  padding: 11px 46px;
+  margin-bottom: 24px !important;
+}
+.customer-profile-tab-wrapper .product-list-content .customer-quizzes-wrapper .reconmendation-section .section-title-wrapper {
+  margin-bottom: 6px;
+}
+.customer-profile-tab-wrapper .product-list-content .customer-quizzes-wrapper .reconmendation-section .section-title-wrapper .section-title {
+  font-size: 18px;
+  line-height: 21px;
+  font-weight: 500;
+  color: #364E79;
+}
+.customer-profile-tab-wrapper .product-list-content .customer-quizzes-wrapper .reconmendation-section .recomendation-slider-wrapper {
+  margin-bottom: 37px;
+  position: relative;
+}
+.customer-profile-tab-wrapper .product-list-content .customer-quizzes-wrapper .reconmendation-section .recoomendation-section2 .section-title-wrapper {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.customer-profile-tab-wrapper .product-list-content .customer-quizzes-wrapper .reconmendation-section .recoomendation-section2 .card-light {
+  padding: 8px 8px 14px 8px;
+}
+
+@media (max-width: 1199px) {
+  .edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .form-right .upload-btn-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+  .edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .form-right .upload-btn-wrapper .icon-box {
+    width: 50px;
+    height: 50px;
+  }
+  .edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .form-right .upload-btn-wrapper .upload-btn-name {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
+@media (max-width: 991px) {
+  .profile-tab-wrapper .product-list-tab {
+    padding: 11px 15px;
+  }
+  .edit-profile-tab-wrapper .product-list-tab {
+    padding: 15px 20px;
+  }
+  .edit-profile-tab-wrapper .product-list-content .profile-content-wrapper > .row {
+    flex-direction: column-reverse;
+  }
+  .edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .form-right {
+    display: flex;
+    margin-bottom: 15px;
+  }
+  .edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .form-right .upload-btn-wrapper {
+    width: 120px;
+    height: 120px;
+  }
+  .edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .form-right .upload-btn-wrapper .icon-box {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 5px;
+  }
+  .edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .form-right .upload-btn-wrapper .upload-btn-name {
+    display: block;
+    text-align: center;
+  }
+  .edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .form-right .uplaod-img {
+    margin-right: 15px;
+  }
+  .edit-profile-tab-wrapper .product-list-content .change-password-content-wrapper {
+    padding: 20px;
+  }
+  .edit-profile-tab-wrapper .product-list-content .change-password-content-wrapper .inputwi-wrapper .form-control {
+    font-size: 16px;
+    line-height: 19px;
+    padding: 14px;
+  }
+}
+@media (max-width: 575px) {
+  .edit-profile-tab-wrapper .product-list-content .profile-content-wrapper {
+    padding: 20px;
+  }
+  .edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .inputwi-wrapper .form-control {
+    font-size: 16px;
+    line-height: 19px;
+    padding: 14px;
+  }
+  .edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .inputwi-wrapper .form-control::placeholder {
+    font-size: 16px;
+    line-height: 19px;
+  }
+  .edit-profile-tab-wrapper .product-list-content .profile-content-wrapper .inputwi-wrapper .bio-text-info {
+    font-size: 16px;
+    line-height: 19px;
+  }
+}/*# sourceMappingURL=user-profile.css.map */

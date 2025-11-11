@@ -1,0 +1,280 @@
+// profile tab section css start
+.profile-tab-wrapper {
+    .product-list-tab {
+        padding: 11px 46px;
+        border-radius: 10px;
+
+        .nav-item {
+            &:not(:last-child) {
+                margin-right: 20px;
+            }
+        }
+    }
+
+    .product-list-content {
+        .quizzes-wrapper {
+            .quizzes-icon {
+                text-align: center;
+            }
+
+            .quizzes-text {
+                margin-bottom: 30px;
+
+                p {
+                    font-size: 18px;
+                    line-height: 27px;
+                    font-weight: 500;
+                    color: #A0A3BD;
+                    margin-bottom: 0;
+                    text-align: center;
+                }
+            }
+
+            .button-wrapper {
+                text-align: center;
+
+                .btn-ternary {
+                    position: relative;
+                }
+            }
+        }
+    }
+}
+
+// profile tab section css end
+// Edit profile tab section css start
+
+.edit-profile-tab-wrapper {
+    .product-list-tab {
+        margin-bottom: 24px !important;
+    }
+
+    .product-list-content {
+        .profile-content-wrapper {
+            padding: 31px 35px;
+            background-color: #FFFFFF;
+            border-radius: 20px;
+
+            .inputwi-wrapper {
+                .form-label {
+                    color: #636363;
+                }
+
+                .form-control {
+                    padding: 18px 20px;
+                    font-size: 18px;
+                    line-height: 21px;
+                    font-weight: 500;
+                    resize: none;
+
+                    &::placeholder {
+                        font-size: 18px;
+                        font-weight: 21px;
+                        font-weight: 500;
+                        color: #A0A3BD;
+                    }
+
+                    &.bio-textarea {
+                        margin-bottom: 9px;
+                    }
+                }
+
+                .bio-text-info {
+                    font-size: 18px;
+                    line-height: 21px;
+                    font-weight: 500;
+                    color: #A0A3BD;
+                    text-align: right;
+                }
+            }
+
+            .form-right {
+                .uplaod-img {
+                    margin-bottom: 13px;
+                }
+            }
+        }
+
+        .change-password-content-wrapper {
+            padding: 50px 37px;
+            background-color: #FFFFFF;
+            border-radius: 20px;
+
+            .inputwi-wrapper {
+                .input-container {
+                    margin-bottom: 7px;
+                }
+
+                .form-control {
+                    padding: 18px 20px;
+                    font-size: 18px;
+                    line-height: 21px;
+                    font-weight: 500;
+                }
+            }
+        }
+    }
+}
+
+// Edit profile tab section css end
+// Customer profile tab section css start
+.customer-profile-tab-wrapper {
+    .product-list-tab {
+        padding: 11px 46px;
+        margin-bottom: 24px !important;
+    }
+
+    .product-list-content {
+        .customer-quizzes-wrapper {
+            .reconmendation-section {
+                .section-title-wrapper {
+                    margin-bottom: 6px;
+
+                    .section-title {
+                        font-size: 18px;
+                        line-height: 21px;
+                        font-weight: 500;
+                        color: #364E79;
+                    }
+                }
+
+                .recomendation-slider-wrapper {
+                    margin-bottom: 37px;
+                    position: relative;
+
+                }
+
+                .recoomendation-section2 {
+                    .section-title-wrapper {
+                        display: flex;
+                        justify-content: space-between;
+                        flex-wrap: wrap;
+                        margin-bottom: 14px;
+                    }
+
+                    .card-light {
+                        padding: 8px 8px 14px 8px
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Customer profile tab section css end
+
+
+@media(min-width:992px) {}
+
+@media (max-width: 1199px) {
+    .edit-profile-tab-wrapper {
+        .product-list-content {
+            .profile-content-wrapper {
+                .form-right {
+                    .upload-btn-wrapper {
+                        width: 150px;
+                        height: 150px;
+
+                        .icon-box {
+                            width: 50px;
+                            height: 50px;
+                        }
+
+                        .upload-btn-name {
+                            font-size: 14px;
+                            line-height: 22px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 991px) {
+
+    .profile-tab-wrapper {
+        .product-list-tab {
+            padding: 11px 15px;
+        }
+    }
+
+    .edit-profile-tab-wrapper {
+        .product-list-tab {
+            padding: 15px 20px;
+        }
+
+        .product-list-content {
+            .profile-content-wrapper {
+                &>.row {
+                    flex-direction: column-reverse;
+                }
+
+                .form-right {
+                    display: flex;
+                    margin-bottom: 15px;
+
+                    .upload-btn-wrapper {
+                        width: 120px;
+                        height: 120px;
+
+                        .icon-box {
+                            width: 40px;
+                            height: 40px;
+                            margin-bottom: 5px;
+                        }
+
+                        .upload-btn-name {
+                            display: block;
+                            text-align: center;
+                        }
+                    }
+
+                    .uplaod-img {
+                        margin-right: 15px;
+                    }
+                }
+            }
+
+            .change-password-content-wrapper {
+                padding: 20px;
+
+                .inputwi-wrapper {
+                    .form-control {
+                        font-size: 16px;
+                        line-height: 19px;
+                        padding: 14px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 575px) {
+    .edit-profile-tab-wrapper {
+        .product-list-content {
+            .profile-content-wrapper {
+                padding: 20px;
+
+                .inputwi-wrapper {
+                    .form-control {
+                        font-size: 16px;
+                        line-height: 19px;
+                        padding: 14px;
+
+                        &::placeholder {
+                            font-size: 16px;
+                            line-height: 19px;
+                        }
+                    }
+
+                    .bio-text-info {
+                        font-size: 16px;
+                        line-height: 19px;
+                    }
+                }
+            }
+        }
+    }
+}

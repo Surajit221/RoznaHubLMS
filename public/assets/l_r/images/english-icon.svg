@@ -1,0 +1,9 @@
+<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="26" cy="26" r="26" fill="#FFE2D1"/>
+<path d="M17.75 31.25V20.75H23.75" stroke="#F5772D" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.75 26H23.375" stroke="#F5772D" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.75 31.25H23.375" stroke="#F5772D" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.5 31.25V22.25" stroke="#F5772D" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.5 31.25V26.375C27.5 24.511 29.011 23 30.875 23C32.739 23 34.25 24.511 34.25 26.375V31.25" stroke="#F5772D" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M37.25 12.5H14.75C13.5074 12.5 12.5 13.5074 12.5 14.75V37.25C12.5 38.4926 13.5074 39.5 14.75 39.5H37.25C38.4926 39.5 39.5 38.4926 39.5 37.25V14.75C39.5 13.5074 38.4926 12.5 37.25 12.5Z" stroke="#F5772D" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

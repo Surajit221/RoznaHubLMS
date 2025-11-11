@@ -1,0 +1,640 @@
+
+/* ---------------------------------------- */
+/* --01 rozna breeze view book page start --*/
+/* ---------------------------------------- */
+/* resources start  */
+.createResource {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    margin-bottom: 33px;
+  }
+  
+  .create-resource-inputs-and-search {
+    position: relative;
+    width: 50%;
+  }
+  
+  .create-resource-inputs-and-search input {
+    border-radius: 15px;
+    border: 1px solid #afc5ef;
+    background: #fff;
+    padding: 16px;
+    padding-left: 50px;
+    width: 100%;
+  }
+  
+  .create-resource-inputs-and-search img {
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 20px;
+    top: 19px;
+  }
+  .filter-and-resource {
+    display: flex;
+    gap: 20px;
+  }
+  
+  .createResourceIcon {
+    background: #eff3fc;
+    border-radius: 10px;
+    padding: 10px;
+    height: 44px;
+    width: 44px;
+    cursor: pointer;
+  }
+  .resourcesBtn {
+    border-radius: 10px;
+    background: #314c80;
+    color: #fff;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    outline: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s ease, border-bottom 0.3s ease, transform 0.2s ease;
+    font-family: "Gilroy", sans-serif;
+    border: none;
+    border-bottom: 3px solid  #ffc300;
+  }
+  
+  .resourcesBtn:hover {
+    background: #1f3251;
+    border-bottom: 3px solid #ffc300;
+    transform: translateY(-2px);
+  }
+  .breeze-recomendation-slider-wrapper-title{
+    color: var(--Primary, #203864);
+    font-family: Gilroy;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-align: center;
+  }
+  /* resources end  */
+  .all-published-unpublished {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 11px;
+  }
+  
+  .all-published-unpublished button {
+    padding: 15px 18px;
+    border-radius: 15px;
+    border: 1px solid #afc5ef;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    color: #8f8f8f;
+  }
+  
+  .all-published-unpublished .active-publish-btn {
+    background: #ffc300;
+    color: #f8faff;
+    border: 1px solid #ffc300;
+  }
+  
+  .test-user-wrapper {
+    border-radius: 20px;
+    background: white;
+    padding: 19px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    margin-bottom: 20px;
+    /* position: relative; */
+  }
+  
+  .test-user-img-part {
+    position: relative;
+  }
+  
+  .test-user-img-part img {
+    width: 100%;
+    height: 157px;
+    border-radius: 20px;
+  }
+  
+  .test-user-name {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+  }
+  
+  .test-user-img-part .wishlist img {
+    position: absolute;
+    height: 38px;
+    width: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(17px);
+    padding: 9px;
+    top: 0px;
+    margin-top: 8px;
+    margin-left: 8px;
+    cursor: pointer;
+  }
+  
+  .test-user-img-part .three-dot img {
+    position: absolute;
+    height: 38px;
+    width: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(17px);
+    padding: 9px;
+    top: 0px;
+    right: 8px;
+    margin-top: 8px;
+    cursor: pointer;
+  }
+  
+  .test-user-img-part .views {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    /* width: 80px; */
+    padding: 8px 13px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(17px);
+    position: absolute;
+    padding: 9px;
+    bottom: 3px;
+    margin-left: 3px;
+    margin-top: 8px;
+    /* cursor: pointer; */
+  }
+  .test-user-img-part .views img {
+    height: 20px;
+    width: 20px;
+  }
+  .test-user-img-part .views p {
+    margin: 0;
+    color: #f8faff;
+    font-family: "Gilroy", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .test-user-img-part .unpublished {
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    color: #fff;
+    font-family: Gilroy;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    padding: 10px;
+    border-radius: 35px;
+    background: #a0a3bd;
+  }
+  
+  .test-user-img-part .unpublished p {
+    margin: 0;
+  }
+  
+  .test-user-img-part .published {
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    color: #fff;
+    font-family: Gilroy;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    padding: 10px;
+    border-radius: 35px;
+    background: #ffc300;
+  }
+  
+  .test-user-img-part .published p {
+    margin: 0;
+  }
+  
+  .test-user-name h4 {
+    color: #203864;
+    font-size: 18px;
+    font-family: "Gilroy", sans-serif;
+    font-weight: 500;
+  }
+  
+  .test-user-name .react {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  
+  .test-user-name .react p {
+    margin: 0;
+    color: #203864;
+    font-size: 18px;
+    font-family: "Gilroy", sans-serif;
+    font-weight: 500;
+  }
+  
+  .audio-video-text-level {
+    display: flex;
+    /* justify-content: space-between; */
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+  .audio-video-text {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .audio-video-text-level button {
+    display: inline-flex;
+    padding: 5px 10px;
+    align-items: flex-start;
+    gap: 10px;
+    color: #66428a;
+    border-radius: 5px;
+    background: #f5ebff;
+    cursor: pointer;
+    outline: none;
+    border: none;
+    font-size: 18px;
+    font-weight: 500;
+    font-family: "Gilroy", sans-serif;
+    margin-top: 17px;
+  }
+  
+  .audio {
+    color: #f5772d !important;
+    background: #fff1e9 !important;
+  }
+  
+  .audio:hover {
+    background: #f7d4c0 !important;
+  }
+  
+  .text {
+    color: #008081 !important;
+    background: #e2ffff !important;
+  }
+  
+  .text:hover {
+    background: #b5f1f1 !important;
+  }
+  
+  .level {
+    background: #ffc300 !important;
+    color: white !important;
+  }
+  .audio-video-text button:hover {
+    background: #d9c6ff;
+  }
+  
+  .economics {
+    border-radius: 5px;
+    border: 1px solid #e6e8fb;
+    color: #364e79;
+    font-family: "Gilroy", sans-serif;
+    font-weight: 500;
+    background: #eff3fc;
+    padding: 8px 10px;
+    gap: 10px;
+    color: #000;
+    outline: none;
+    font-size: 14px;
+    margin-top: 2px;
+    margin-bottom: 4px;
+  }
+  
+  
+  
+  .created-by {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    margin-top: 8px;
+}
+  
+.created-by p {
+    margin: 0;
+    color: #364e79;
+    font-family: "Gilroy", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}
+  
+.created-by p span {
+    color: #a0a3bd !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    font-family: "Gilroy", sans-serif;
+}
+  
+.words-min {
+    color: #a8a3bd;
+    font-family: "Gilroy", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    background: #fafafa;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+
+@media (max-width:481px) {
+    .createResource{
+        flex-direction: column-reverse;
+        row-gap: 20px;
+    }
+    .create-resource-inputs-and-search{
+        width: 100%;
+    }
+    .filter-and-resource{
+        justify-content: flex-end;
+        width: 100%;
+    }
+    .breeze-recomendation-slider-wrapper-title{
+        font-size: 13px;
+    }
+    .all-published-unpublished button {
+        padding: 6px 18px;
+        border-radius: 9px;
+    }
+    .words-min{
+        font-size: 10px;
+    }
+    .audio-video-text-level button{
+        font-size: 14px;
+    }
+}
+/* ---------------------------------------- */
+/* --01 rozna breeze view book page end ----*/
+/* ---------------------------------------- */
+
+
+
+/* ------------------------------------------ */
+/* --03 rozna breeze view book page start ----*/
+/* ------------------------------------------ */
+.card-close {
+    position: absolute;
+    height: 38px;
+    width: 38px;
+    border-radius: 50%;
+    background: #FFF;
+    border: 0.857px solid #FF9D93;
+    top: -7px;
+    right: 0px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #9DA8B5;
+    font-size: 22px;
+  }
+/* ------------------------------------------ */
+/* --03 rozna breeze view book page end ------*/
+/* ------------------------------------------ */
+
+
+
+/* ------------------------------------------ */
+/* --04 rozna breeze view book page start ----*/
+/* ------------------------------------------ */
+.card-unpublished {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    color: #fff;
+    font-family: Gilroy;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    padding: 10px;
+    border-radius: 35px;
+    background: #a0a3bd;
+    padding-bottom: 0;
+  }
+  .card-published {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    color: #fff;
+    font-family: Gilroy;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    padding: 10px;
+    border-radius: 35px;
+    background: #ffc300;
+    padding-bottom: 0;
+  }
+  @media  (max-width:1400px) and (min-width:992px) {
+    .audio-video-text-level button{
+        font-size: 12px;
+    }
+    .economics{
+        font-size: 11px;
+    }
+    .words-min {
+        font-size: 9px;
+        padding: 5px 3px;
+    }
+  }
+  @media  (max-width:1400px) and (min-width:992px) {
+    .audio-video-text-level button{
+        font-size: 12px;
+    }
+    .economics{
+        font-size: 11px;
+    }
+    .words-min {
+        font-size: 9px;
+        padding: 5px 3px;
+    }
+  }
+  @media  (max-width:768px) {
+    .audio-video-text-level button{
+        font-size: 12px;
+    }
+    .economics{
+        font-size: 11px;
+    }
+    .words-min {
+        font-size: 9px;
+        padding: 5px 3px;
+    }
+    .breeze-recomendation-slider-wrapper-title{
+        font-size: 14px !important;
+    }
+  }
+ 
+/* ------------------------------------------ */
+/* --04 rozna breeze view book page end ------*/
+/* ------------------------------------------ */
+
+
+/* ------------------------------------------ */
+/* --05 rozna breeze view book page start ----*/
+/* ------------------------------------------ */
+.view-book-3 {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+  }
+  
+  .view-book-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .view-book-header p {
+    margin: 0;
+    color: #203864;
+    font-family: "Gilroy";
+    font-size: 20px;
+    font-weight: 500;
+  }
+  
+  .view-book-header img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    background: #fff;
+    border: 1px solid #314c80;
+    box-shadow: 0px 4px 23px 0px rgba(0, 0, 0, 0.07);
+    border-radius: 50%;
+    padding: 10px;
+    cursor: pointer;
+  }
+  
+  .view-book-header img:hover {
+    background: #92b3f1;
+    border: 1px solid #92b3f1;
+  }
+  
+  .content-upload-inner-wrapper {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+  
+  .content-upload-inner-wrapper .add-a-cover-img {
+    width: 242px;
+    height: 200px;
+    background: #eff3fc;
+    margin-top: 50px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    cursor: pointer;
+    
+  }
+  .border-color{
+    border:  1px solid red;
+  }
+  .content-upload-inner-wrapper .add-a-cover-img p {
+    color: #a0a3bd;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Gilroy;
+    font-size: 16.87px;
+    font-weight: 500;
+    margin-top: 10px;
+  }
+  .view-book-3-header{
+    display: none;
+  }
+.pdf-upload-comment{
+    color: #FF6D6D;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Gilroy;
+    font-size: 16.074px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}  
+@media (max-width:768px) {
+    .view-book-3{
+        padding: 30px 13px;
+    }
+    .resourcesBtn{
+        padding: 7px 13px;
+    }
+    .view-book-header p{
+        font-size: 12px;
+    }
+   
+}
+@media (max-width:481px) {
+    .view-book-r-header{
+        display: none;
+    }
+    .view-book-3-header{
+        display: block;
+        margin-top: 20px;
+        color: var(--Primary, #203864);
+        font-family: Gilroy;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+    }
+}
+/* ------------------------------------------ */
+/* --04 rozna breeze view book page end ------*/
+/* ------------------------------------------ */
+
+
+/* ------------------------------------------ */
+/* --rozna breeze create quizz page start-----*/
+/* ------------------------------------------ */
+
+.creat-quiz-header {
+    height: 82px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 23px;
+}
+  
+.circle-left-arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    /* background: #fff; */
+    border: 1px solid #314c80;
+    box-shadow: 0px 4px 23px 0px rgba(0, 0, 0, 0.07);
+    border-radius: 50%;
+    padding: 10px;
+    cursor: pointer;
+    color: #bbc6da;
+}
+.circle-left-arrow:hover {
+    background: #ccd3e0;
+    border: 1px solid transparent;
+}
+  
+/* ------------------------------------------ */
+/* --rozna breeze create quizz page end-------*/
+/* ------------------------------------------ */
+

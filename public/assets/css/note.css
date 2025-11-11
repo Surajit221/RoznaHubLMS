@@ -1,0 +1,1560 @@
+/*
+* Prefixed by https://autoprefixer.github.io
+* PostCSS: v8.4.14,
+* Autoprefixer: v10.4.7
+* Browsers: last 4 version
+*/
+/* --------------------note Section Start ---------------------------- */
+.main-note-section {
+    border-radius: 20px;
+    background: #FFF;
+    padding: 20px 20px 373px 20px;
+    height: 100%;
+}
+
+.main-note-section .flex-box-one {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+.main-note-section .note-item-area {}
+
+.main-note-section .note-item-area .note-button {
+    border: none;
+    background: none;
+    color: #FFF;
+    font-family: Gilroy;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    border-radius: 10px;
+    border-bottom: 3px solid #C8D8FB;
+    background: #FFC300;
+    padding: 15px 30px;
+    display: inline-block;
+    margin-right: 12px;
+}
+
+.main-note-section .create-new-button {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+.main-note-section .create-new-button .create-button {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    border-radius: 10px;
+    border-bottom: 3px solid var(--Primary-Y, #FFC300);
+    background: #314C80;
+    padding: 15px 30px;
+}
+
+.main-note-section .create-new-button .create-button span {
+    color: #FFF;
+    font-family: Gilroy;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.main-note-section .note-item-area .active-note-button {
+    border-radius: 10px;
+    border-bottom: 3px solid #203864;
+    background: #FFC300;
+}
+
+@media all and (max-width:767px) {
+    .main-note-section .note-item-area .note-button {
+        padding: 10px 15px;
+        margin-right: 12px;
+    }
+
+    .main-note-section .create-new-button .create-button {
+        padding: 10px 15px;
+    }
+}
+
+@media all and (max-width:577px) {
+    .main-note-section .note-item-area .note-button {
+        padding: 10px 10px;
+        margin-right: 5px;
+        font-size: 15px;
+    }
+
+    .main-note-section .create-new-button .create-button {
+        padding: 10px 10px;
+    }
+}
+
+@media all and (max-width:480px) {
+    .main-note-section .note-item-area {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+    }
+
+    .main-note-section .flex-box-one {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+    }
+
+    .main-note-section .note-item-area .note-button {
+        font-size: 15px;
+        padding: 15px 15px;
+        margin-right: 0px;
+        margin: 10px 5px;
+    }
+}
+
+@media all and (max-width:359px) {
+    .main-note-section .note-item-area .note-button {
+        font-size: 16px;
+        padding: 11px 14px;
+        margin-right: 0px;
+    }
+}
+
+@media all and (max-width:320px) {
+    .main-note-section .note-item-area .note-button {
+        font-size: 15px;
+        padding: 10px 12px;
+        margin-right: 0px;
+    }
+}
+
+.note-details-box-area {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    /* justify-content: space-between; */
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: baseline;
+    margin-top: 26px;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.note-details-box-area .note-box-item {
+    -ms-flex-preferred-size: 23%;
+    flex-basis: 23%;
+    padding: 15px;
+    border-radius: 20px;
+    background: #F2F8FF;
+}
+
+.note-box-item .note-box-image {
+    position: relative;
+}
+
+.note-box-item .note-box-image .note-image {
+    height: auto;
+    width: 100%;
+}
+
+.note-box-item .note-box-image .dot-icon {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    cursor: pointer;
+}
+
+.note-box-item .note-box-details {}
+
+.note-box-item .note-box-details .note-heading-text {
+    color: #364E79;
+    font-family: Gilroy;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin: 10px 0px;
+}
+
+.note-box-item .note-box-details .details-text {
+    color: #8C90B6;
+    font-family: Gilroy;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    /* 142.857% */
+    margin-bottom: 12px;
+}
+
+.note-box-item .note-box-details .assign-area {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+.note-box-item .note-box-details .assign-area .assing-link {
+    display: inline-block;
+}
+
+.note-box-item .note-box-details .assign-area .assing-link .assing-image {}
+
+.note-box-item .note-box-details .assign-area .assign-text {
+    color: #364E79;
+    font-family: Gilroy;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    /* 142.857% */
+    margin: 0px;
+    margin-left: 15px;
+}
+
+.cusotm-margin {
+    margin-left: -10px;
+}
+
+@media all and (max-width:991px) {
+    .note-details-box-area .note-box-item {
+        -ms-flex-preferred-size: 45%;
+        flex-basis: 45%;
+        margin-bottom: 40px;
+    }
+
+    .note-box-item .note-box-image .dot-icon {
+        position: absolute;
+        top: 11px;
+        right: 13px;
+        cursor: pointer;
+        height: 40px;
+        width: 40px;
+    }
+}
+
+@media all and (max-width:576px) {
+    .note-box-item {
+        -ms-flex-preferred-size: 95%;
+        flex-basis: 95%;
+        margin-bottom: 40px;
+    }
+}
+
+@media screen and (min-width: 992px) and (max-width: 1155px) {
+    .note-details-box-area .note-box-item {
+        -ms-flex-preferred-size: 24%;
+        flex-basis: 24%;
+        padding: 15px 10px;
+    }
+
+    .note-box-item .note-box-details .note-heading-text {
+        font-size: 14px;
+        margin: 8px 0px;
+    }
+
+    .note-box-item .note-box-details .details-text {
+        line-height: 15px;
+        margin-bottom: 8px;
+    }
+}
+
+/* --------------------note Section End ---------------------------- */
+/* *************************************************************** */
+/* *****************02 & 03 view-book pages start*********************** */
+/* *************************************************************** */
+/* --------------------Notepad Section Start ---------------------------- */
+.header-right {}
+
+.header-right .save-button {
+    color: #FFF;
+    text-align: center;
+    font-family: Gilroy;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    /* 120% */
+    letter-spacing: -0.4px;
+    border-radius: 10px;
+    border-bottom: 3px solid var(--Primary-Y, #FFC300);
+    background: #314C80;
+    padding: 15px 30px;
+}
+
+.notepad-header-section {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+}
+
+.notepad-header-section .left-header-area {
+    -ms-flex-preferred-size: 30%;
+    flex-basis: 30%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    padding: 10px;
+    border-radius: 140px;
+    background: #FAFAFA;
+}
+
+.notepad-header-section .left-header-area .description-button {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    border-radius: 30px;
+    background: #FFC300;
+    padding: 15px 07px;
+    border: none;
+}
+
+.notepad-header-section .left-header-area .description-button .btn-text {
+    color: #FFF;
+    font-family: Gilroy;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.notepad-header-section .left-header-area .icon-button .icon-image {
+    height: 24px;
+    width: 24px;
+}
+
+.notepad-header-section .left-header-area .description-button .description-color {
+    height: 22px;
+    width: 22px;
+    border-radius: 50%;
+    background: #EDDBFF;
+    display: block;
+    margin-right: 7px;
+}
+
+.notepad-header-section .right-header-area {
+    -ms-flex-preferred-size: 70%;
+    flex-basis: 70%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    border-radius: 140px;
+    border: 1px solid #EFF3FC;
+    background: #FAFAFA;
+    padding: 11px 14px;
+    margin-left: 31px;
+}
+
+.line {
+    margin: 0px 15px;
+}
+
+.line .line-icon {}
+
+.notepad-header-section .right-header-area .right-header-item {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+.notepad-header-section .right-header-area .right-header-item .edit-button {
+    margin: 0px 5px;
+}
+
+.notepad-header-section .right-header-area .right-header-item .edit-button .edit-icon {
+    height: 24px;
+    width: 24px;
+}
+
+.notepad-header-section .right-header-area .right-header-item .item-button .item-icon {}
+
+.notepad-header-section .right-header-area .right-header-item .color-plate {
+    height: 24px;
+    width: 24px;
+    background: #fff;
+    border-radius: 50%;
+    margin: 0px 5px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -ms-flex-line-pack: center;
+    align-content: center;
+}
+
+.notepad-header-section .right-header-area .right-header-item .black {
+    background: #060807;
+}
+
+.notepad-header-section .right-header-area .right-header-item .active-color {
+    border: 0.5px solid #060807;
+    padding: 1px;
+}
+
+.notepad-header-section .right-header-area .right-header-item .skyblue {
+    background: #448CF6;
+}
+
+.notepad-header-section .right-header-area .right-header-item .red {
+    background: #F03E53;
+}
+
+.notepad-header-section .right-header-area .right-header-item .green {
+    background: #6BD174;
+}
+
+.color-plus {
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+}
+
+.notepad-header-section .right-header-area .right-header-item .text-style {
+    margin: 0px 5px;
+}
+
+.notepad-header-section .right-header-area .right-header-item .text-style .style-icon {
+    height: 24px;
+    width: 24px;
+}
+
+.main-notepad-section {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+}
+
+.main-notepad-section .left-area {
+    -ms-flex-preferred-size: 30%;
+    flex-basis: 30%;
+}
+
+.main-notepad-section .left-area .left-description-item-area {
+    margin-top: 12px;
+}
+
+.main-notepad-section .left-area .left-description-item-area .left-description-item {}
+
+.main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button {
+    border-radius: 10px;
+    border-bottom: 3px solid #FFE89F;
+    background: #FFC300;
+    padding: 17px;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    width: 100%;
+}
+
+.main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button .icon {
+    margin-right: 10px;
+}
+
+.main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button .note-text {
+    color: #FFF;
+    font-family: Gilroy;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button .study-notes-name {
+    color: #364E79;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Gilroy;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin: 0;
+}
+
+.main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button .note-date {
+    color: #A0A3BD;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Gilroy;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.border-none {
+    border: none !important;
+}
+
+.main-notepad-section .right-area {
+    -ms-flex-preferred-size: 70%;
+    flex-basis: 70%;
+    padding-left: 31px;
+}
+
+.main-notepad-area {}
+
+.main-notepad-area .notepad-box-area {
+    border-radius: 20px;
+    background: #EDDBFF;
+    padding: 32px 17px;
+}
+
+.main-notepad-area .notepad-box-area .note-form {}
+
+.main-notepad-area .notepad-box-area .note-form .form-group {
+    position: relative;
+}
+
+.main-notepad-area .notepad-box-area .note-form .form-group .input-box {
+    border: none;
+    background: none;
+    color: var(--Grey, #A0A3BD);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Gilroy;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    border-radius: 20px;
+    background: #FFF;
+    padding: 11px 115px 11px 35px;
+    width: 100%;
+}
+
+.main-notepad-area .notepad-box-area .note-form .form-group .input-date {
+    color: var(--Grey, #A0A3BD);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Gilroy;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    position: absolute;
+    right: 10px;
+    top: 13px;
+}
+
+.main-notepad-area .notepad-box-area .note-form .form-group .text-area {
+    color: var(--Grey, #A0A3BD);
+    font-family: Gilroy;
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    resize: none;
+    width: 100%;
+    height: 500px;
+    overflow-y: auto;
+    margin-top: 20px;
+}
+
+@media screen and (min-width: 992px) and (max-width: 1200px) {
+    .notepad-header-section .left-header-area .description-button {
+        padding: 8px 5px;
+    }
+
+    .notepad-header-section .left-header-area .description-button .description-color {
+        height: 16px;
+        width: 16px;
+        margin-right: 3px;
+    }
+
+    .notepad-header-section .left-header-area .icon-button .icon-image {
+        height: 16px;
+        width: 16px;
+    }
+
+    .notepad-header-section .left-header-area .description-button .btn-text {
+        font-size: 12px;
+    }
+
+    .notepad-header-section .right-header-area .right-header-item .color-plate {
+        height: 16px;
+        width: 16px;
+        margin: 0px 3px;
+    }
+
+    .color-plus {
+        height: 16px;
+        width: 16px;
+    }
+
+    .notepad-header-section .right-header-area {
+        padding: 11px 0px;
+    }
+
+    .notepad-header-section .right-header-area .right-header-item .text-style .style-icon {
+        height: 20px;
+        width: 20px;
+    }
+
+    .notepad-header-section .right-header-area .right-header-item .text-style .style-icon {
+        height: 20px;
+        width: 20px;
+    }
+
+    .main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button .note-text {
+        font-size: 16px;
+    }
+
+    .main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button .study-notes-name {
+        font-size: 15px;
+    }
+
+    .main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button {
+        padding: 17px 10px;
+    }
+
+    .main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button .note-date {
+        font-size: 12px;
+    }
+
+    .main-notepad-area .notepad-box-area .note-form .form-group .input-date {
+        font-size: 15px;
+    }
+
+    .main-notepad-area .notepad-box-area .note-form .form-group .input-box {
+        font-size: 15px;
+    }
+
+    .main-notepad-area .notepad-box-area .note-form .form-group .text-area {
+        font-size: 16px;
+        margin-top: 30px;
+    }
+
+    .main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button .note-text {
+        font-size: 16px;
+    }
+}
+
+@media all and (max-width:991px) {
+    .notepad-header-section .left-header-area .description-button {
+        padding: 8px 5px;
+    }
+
+    .notepad-header-section .left-header-area .description-button .description-color {
+        height: 16px;
+        width: 16px;
+        margin-right: 3px;
+    }
+
+    .notepad-header-section .left-header-area .icon-button .icon-image {
+        height: 16px;
+        width: 16px;
+    }
+
+    .notepad-header-section .left-header-area .description-button .btn-text {
+        font-size: 12px;
+    }
+
+    .notepad-header-section .right-header-area .right-header-item .color-plate {
+        height: 16px;
+        width: 16px;
+        margin: 0px 3px;
+    }
+
+    .color-plus {
+        height: 16px;
+        width: 16px;
+    }
+
+    .notepad-header-section .right-header-area {
+        padding: 11px 0px;
+    }
+
+    .notepad-header-section .right-header-area .right-header-item .text-style .style-icon {
+        height: 20px;
+        width: 20px;
+    }
+
+    .notepad-header-section .right-header-area .right-header-item .text-style .style-icon {
+        height: 20px;
+        width: 20px;
+    }
+
+    .notepad-header-section .right-header-area {
+        padding: 5px 0px;
+    }
+
+    .main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button .study-notes-name {
+        font-size: 15px;
+    }
+
+    .main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button {
+        padding: 17px 10px;
+    }
+
+    .main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button .note-date {
+        font-size: 12px;
+    }
+
+    .main-notepad-area .notepad-box-area .note-form .form-group .input-date {
+        font-size: 15px;
+    }
+
+    .main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button .note-date {
+        font-size: 12px;
+    }
+
+    .main-notepad-area .notepad-box-area .note-form .form-group .input-date {
+        font-size: 15px;
+    }
+
+    .main-notepad-area .notepad-box-area .note-form .form-group .input-box {
+        font-size: 15px;
+    }
+
+    .main-notepad-area .notepad-box-area .note-form .form-group .text-area {
+        font-size: 16px;
+        margin-top: 30px;
+    }
+
+    .main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button .note-text {
+        font-size: 16px;
+    }
+
+    .header-right .save-button {
+        font-size: 18px;
+        padding: 9px 30px;
+    }
+
+    .back-arrow .arrow {
+        height: 30px;
+        width: 30px;
+    }
+}
+
+@media all and (max-width:767px) {
+    .notepad-header-section {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        -webkit-box-align: start;
+        -ms-flex-align: start;
+        align-items: flex-start;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    }
+
+    .notepad-header-section .left-header-area {
+        -ms-flex-preferred-size: 60%;
+        flex-basis: 60%;
+    }
+
+    .notepad-header-section .right-header-area {
+        -ms-flex-preferred-size: 90%;
+        flex-basis: 90%;
+        margin-left: 0px;
+    }
+
+    .notepad-header-section .left-header-area .description-button {
+        padding: 10px 10px;
+    }
+
+    .notepad-header-section .left-header-area .description-button .description-color {
+        height: 20px;
+        width: 20px;
+        margin-right: 3px;
+    }
+
+    .notepad-header-section .left-header-area .icon-button .icon-image {
+        height: 20px;
+        width: 20px;
+    }
+
+    .notepad-header-section .left-header-area .description-button .btn-text {
+        font-size: 14px;
+    }
+
+    .notepad-header-section .right-header-area .right-header-item .color-plate {
+        height: 20px;
+        width: 20px;
+        margin: 0px 3px;
+    }
+
+    .color-plus {
+        height: 20px;
+        width: 20px;
+    }
+
+    .notepad-header-section .right-header-area {
+        padding: 11px 0px;
+    }
+
+    .notepad-header-section .right-header-area .right-header-item .text-style .style-icon {
+        height: 20px;
+        width: 20px;
+    }
+
+    .notepad-header-section .right-header-area .right-header-item .text-style .style-icon {
+        height: 20px;
+        width: 20px;
+    }
+
+    .main-notepad-section {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: start;
+        -ms-flex-pack: start;
+        justify-content: flex-start;
+        -webkit-box-align: start;
+        -ms-flex-align: start;
+        align-items: flex-start;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    }
+
+    .main-notepad-section .left-area {
+        -ms-flex-preferred-size: 100%;
+        flex-basis: 100%;
+    }
+
+    .main-notepad-section .right-area {
+        -ms-flex-preferred-size: 100%;
+        flex-basis: 100%;
+        padding-left: 0;
+    }
+
+    .main-notepad-section .left-area .left-description-item-area .left-description-item .left-description-button {
+        padding: 17px 17px;
+    }
+}
+
+@media all and (max-width:576px) {
+    .notepad-header-section .right-header-area .right-header-item .text-style {
+        margin: 0px 1px;
+    }
+
+    .notepad-header-section .right-header-area .right-header-item .edit-button {
+        margin: 0px 3px;
+    }
+
+    .notepad-header-section .right-header-area .right-header-item .color-plate {
+        height: 15px;
+        width: 15px;
+        margin: 0px 3px;
+    }
+
+    .color-plus {
+        height: 15px;
+        width: 15px;
+    }
+
+    .notepad-header-section .right-header-area .right-header-item .text-style .style-icon {
+        height: 16px;
+        width: 16px;
+    }
+
+    .notepad-header-section .right-header-area {
+        padding: 2px 0px;
+    }
+}
+
+@media all and (max-width:480px) {
+    .line {
+        margin: 0px 3px;
+    }
+
+    .line .line-icon {
+        height: 23px;
+    }
+
+    .notepad-header-section .right-header-area .right-header-item .edit-button .edit-icon {
+        height: 16px;
+        width: 16px;
+    }
+
+    .notepad-header-section .right-header-area {
+        -ms-flex-preferred-size: 100%;
+        flex-basis: 100%;
+        margin-left: 0px;
+        -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between;
+    }
+
+    .notepad-header-section .left-header-area {
+        -ms-flex-preferred-size: 80%;
+        flex-basis: 80%;
+    }
+
+    .notepad-header-section .left-header-area .icon-button .icon-image {
+        height: 16px;
+        width: 16px;
+    }
+
+    .main-notepad-area .notepad-box-area .note-form .form-group .text-area {
+        height: 330px;
+    }
+}
+
+/* --------------------Notepad Section End ---------------------------- */
+/* *************************************************************** */
+/* *****************04-view-book pages start*********************** */
+/* *************************************************************** */
+/* -------------------- Progress bar ---------------------------- */
+.flexbox {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+.progress {
+    -ms-flex-preferred-size: 80%;
+    flex-basis: 80%;
+    height: 8px;
+}
+
+.progress .progress-bar {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--bs-progress-bar-color);
+    text-align: center;
+    white-space: nowrap;
+    background-color: #FFC300;
+    -webkit-transition: var(--bs-progress-bar-transition);
+    -o-transition: var(--bs-progress-bar-transition);
+    transition: var(--bs-progress-bar-transition);
+    border-radius: 35px;
+}
+
+.progress .progress-text {
+    -ms-flex-preferred-size: 20%;
+    flex-basis: 20%;
+    color: var(--FONT-COLOR, #364E79);
+    font-family: Gilroy;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.progress-bar {}
+
+/* -------------------- Progress bar ---------------------------- */
+/* *************************************************************** */
+/* *****************05-view-book pages start*********************** */
+/* *************************************************************** */
+.flex-box {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    margin-bottom: 16px;
+}
+
+.flex-box .checkbox-here {
+    height: 20px;
+    width: 20px;
+    margin-right: 10px;
+    margin-top: 2px;
+}
+
+.flex-box .label-text {
+    color: var(--Primary, #203864);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Gilroy;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+/* *************************************************************** */
+/* *****************06 view-book pages start*********************** */
+/* *************************************************************** */
+.pop-Up-box {
+    position: absolute;
+    top: 17%;
+    left: 46%;
+    border-radius: 20px;
+    background: #F2F8FF;
+    -webkit-box-shadow: 0px 4px 23px 0px rgba(0, 0, 0, 0.07);
+    box-shadow: 0px 4px 23px 0px rgba(0, 0, 0, 0.07);
+    width: 280px;
+    padding: 15px;
+    z-index: 9999999999;
+}
+
+.pop-Up-box .close-button {
+    text-align: right;
+    padding-bottom: 5px;
+}
+
+.pop-Up-box .close-button .close-icon {
+    height: 20px;
+    width: 20px;
+    cursor: pointer;
+}
+
+.pop-item-image {
+    position: relative;
+}
+
+.pop-item-image .note-image {
+    height: auto;
+    width: 100%;
+}
+
+.pop-up-dot {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 999999999999999999999;
+    cursor: pointer;
+}
+
+.wrapper {
+    position: relative;
+}
+
+.body-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.60);
+    z-index: 99;
+}
+
+@media all and (max-width:991px) {
+    .pop-Up-box {
+        top: 19%;
+        left: 30%;
+    }
+}
+
+@media all and (max-width:767px) {
+    .pop-Up-box {
+        top: 19%;
+        left: 25%;
+    }
+}
+
+@media all and (max-width:576px) {
+    .pop-Up-box {
+        top: 19%;
+        left: 18%;
+    }
+}
+
+@media all and (max-width:481px) {
+    .pop-Up-box {
+        top: 19%;
+        left: 15%;
+    }
+}
+
+@media all and (max-width:400px) {
+    .pop-Up-box {
+        top: 19%;
+        left: 12%;
+    }
+}
+
+@media all and (max-width:359px) {
+    .pop-Up-box {
+        top: 19%;
+        left: 7%;
+    }
+}
+
+/* *************************************************************** */
+/* *****************07 view-book pages start*********************** */
+/* *************************************************************** */
+.checkbox-area {}
+
+.checkbox-area .pop-up-form {
+    border-radius: 10px;
+    border-top: 1px solid var(--Sec-Orange, #F5772D);
+    background: #FFF;
+    padding: 13px 11px;
+    margin-bottom: 19px;
+}
+
+.checkbox-area .pop-up-form .form-group {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.checkbox-area .pop-up-form .form-group .labelText {
+    color: var(--FONT-COLOR, #364E79);
+    font-family: Gilroy;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    /* 125% */
+}
+
+.checkbox-area .pop-up-form .form-group .checkboxItem {
+    height: 24px;
+    width: 24px;
+}
+/* *************************************************************** */
+/* *****************08 view-book pages start*********************** */
+/* *************************************************************** */
+.not-active-my-note{
+    color: var(--empty-iinput-field, #A0A3BD);
+}
+.active-new-note{
+    color: #314C80;
+}
+.new-note-title-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 56px;
+}
+.new-note-title-header>span:nth-child(1){
+    color: var(--FONT-COLOR, #364E79);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Gilroy;
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+.new-note-title-header>span:nth-child(2){
+    color: var(--Grey, #A0A3BD);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Gilroy;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+.new-note-title-name{
+    color: var(--Grey, #A0A3BD);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Gilroy;
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    border-radius: 10px;
+    background: #EFF3FC;
+    padding: 20px 40px;
+    width: 100%;
+    margin-top: 10px;
+}
+.paragraph-design-assets-area{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 20px;
+    background: #FAFAFA;
+    height: 48px;
+    margin-top: 34px;
+    padding: 0 40px;
+}
+.assets-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--FONT-COLOR, #364E79);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Urbanist;
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    width: 25%;
+    padding: 0 20px;
+    border-right: 2px solid #FFC300;
+    height: 100%;
+}
+.assets-item:nth-child(1){
+    justify-content: center;
+    column-gap: 30px;
+}
+.assets-item:nth-child(3){
+    justify-content: center;
+    column-gap: 30px;
+}
+.assets-item:last-child{
+    border-right: none;
+}
+.p-drop{
+   transform: rotateZ(90deg);
+}
+.paragraph-write-area{
+    color: var(--Grey, #A0A3BD);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Gilroy;
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    border-radius: 20px;
+    background: #EDDBFF;
+    resize: none;
+    width: 100%;
+    padding: 20px;
+}
+.assets-left{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    column-gap: 20px;
+}
+.paragraph-bottom-assets{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+.color-change{
+    border-radius: 30px;
+    background: var(--Primary-Y, #FFC300);
+    padding: 9px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 3px;
+}
+.color-change>button{
+    height: 28px;
+    width: 28px;
+    border-radius: 50%;
+    background: #EDDBFF;
+}
+.color-change>span{
+    color: #FFF;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Gilroy;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+.count-of-word{
+    color: var(--Grey, #A0A3BD);
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Gilroy;
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+.paragraph-edit-icon{
+    width: 30px;
+}
+.new-note-create-popup{
+    display: none;
+}
+.assignd{
+    color: var(--sec-Green, #008081);
+    font-family: Gilroy;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    border-radius: 5px;
+    border: 1px solid var(--sec-Green, #008081);
+    background: #C8FFFF;
+    padding: 7px 10px;
+    cursor: pointer;
+}
+.assign{
+    color: var(--empty-iinput-field, #A0A3BD);
+    font-family: Gilroy;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    border-radius: 5px;
+    border: 1px solid #E1E9F6;
+    background: #FAFAFA;
+    padding: 7px 17px;
+    cursor: pointer;
+}
+.new-note-s-details{
+    padding: 5px 12px 5px 20px !important;
+}
+
+@media (max-width:992px) {
+    .paragraph-design-assets-area{
+        padding: 0 10px;
+    }
+    .assets-item{
+        padding: 0 10px;
+    }
+    
+}
+@media (max-width:768px) {
+    .new-note-write-area{
+        flex-direction: row !important;
+    }
+    .note-save-btn{
+        margin-bottom: 0 !important;
+    }
+    .assets-item{
+        font-size: 13px;
+    }
+    .assets-item:nth-child(1) {
+        column-gap: 8px;
+    }
+    .assets-item:nth-child(2) {
+        width: 32%;
+    }
+    .assets-item:nth-child(3) {
+        justify-content: center;
+        column-gap: 6px;
+        width: 18%;
+    }
+    .assets-item:nth-child(4) {
+        padding: 0 0;
+    }
+    .paragraph-edit-icon {
+        width: 16px;
+    }
+    .paragraph-design-assets-area{
+        height: 33px;
+    }
+    .count-of-word{
+        font-size: 16px;
+    }
+    .paragraph-write-area{
+        font-size: 15px;
+    }
+    .new-note-title-name{
+        padding: 13px 22px;
+        font-size: 16px;
+    }
+}
+@media (max-width:481px) {
+   
+    .assets-item{
+        font-size: 9px;
+        padding: 0 0;
+    }
+    .assets-item:nth-child(1) {
+        column-gap: 8px;
+    }
+    .assets-item:nth-child(2) {
+        width: 32%;
+    }
+    .assets-item:nth-child(3) {
+        justify-content: center;
+        column-gap: 6px;
+        width: 18%;
+    }
+    .assets-item:nth-child(4) {
+        padding: 0 0;
+    }
+    .paragraph-edit-icon {
+        width: 13px;
+    }
+    .paragraph-design-assets-area{
+        height: 25px;
+    }
+    .count-of-word{
+        font-size: 16px;
+    }
+    .paragraph-write-area{
+        font-size: 15px;
+    }
+    .new-note-title-name{
+        padding: 13px 22px;
+        font-size: 16px;
+    }
+    .note-savebtn {
+        border-radius: 5px !important;
+        font-size: 14px !important;
+        line-height: 5px !important;
+        padding: 14px 10px !important;
+    }
+    .new-note-page-back{
+        font-size: 13px !important;
+    }
+    .back-icon{
+        width: 30px;
+    }
+    .new-note-title-header > span:nth-child(1){
+        font-size: 18px;
+    }
+    .new-note-title-header > span:nth-child(2){
+        font-size: 12px;
+    }
+    .color-change{
+        padding: 4px 4px;
+    }
+    .color-change > button {
+        height: 19px;
+        width: 19px;
+    }
+    .color-change > span{
+        font-size: 5px;
+    }
+    .assets-left{
+        column-gap: 8px;
+    }
+    .new-note-create-popup-main-area{
+        padding: 20px 10px !important;
+    }
+    .assignd{
+        font-size: 10px;
+        border-radius: 3px;
+        background: #C8FFFF;
+        padding: 4px 3px;
+    }
+    .new-note-s-details{
+        padding: 5px 5px 5px 5px !important;
+    }
+    .assign{
+        font-size: 10px;
+        border-radius: 3px;
+        padding: 4px 13px;
+    }
+}
+/* *************************************************************** */
+/* *****************09 view-book pages start*********************** */
+/* *************************************************************** */
+.assign-area .userName {
+    color: #364E79;
+    font-family: Gilroy;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    /* 166.667% */
+    margin: 0;
+}
+
+.new-box {
+    border-radius: 20px;
+    background: #FFF;
+    -webkit-box-shadow: 0px 4px 23px 0px rgba(0, 0, 0, 0.07);
+    box-shadow: 0px 4px 23px 0px rgba(0, 0, 0, 0.07);
+}
+
+.note-box-item .note-box-image .dot-icon {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    cursor: pointer;
+}
+
+.example {
+    display: -ms-grid;
+    display: grid;
+    -webkit-transition: all .5s;
+    -o-transition: all .5s;
+    transition: all .5s;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    background: -webkit-gradient(linear, left top, left bottom, from(white), to(black));
+    background: -o-linear-gradient(top, white, black);
+    background: linear-gradient(to bottom, white, black);
+}

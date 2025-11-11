@@ -1,0 +1,189 @@
+
+
+.all_level_full_wrapper{
+    background: #F8FAFF;
+    height: 100vh;
+    overflow-y: scroll;
+    padding-bottom: 20px;
+    .header{
+        height: 78px;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        button{
+            border-radius: 50%;
+            height: 43px;
+            width: 43px;
+            color: $blue;
+            transition: 0.3s ease;
+            border: 1px solid $blue;
+            &:hover{
+                background: $blue;
+                color: $white;
+            }
+        }
+    }
+    h1{
+        font-family: $gilroy;
+        font-size: 30px;
+        font-weight: 500;
+        line-height: 35.31px;
+        text-align: left;
+        color: $black;
+        margin-bottom: 20px;
+    }
+    .level_item{
+        background: $white;
+        border-radius: 10px;
+        padding: 18px 14px;
+        box-shadow: 0px 4px 23px 0px #00000012;
+        height: 273px;
+
+        .inner{
+            .header{
+                span{
+                    height: 77px;
+                    width: 77px;
+                    border-radius: 20px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    background: #D7DBFF;
+                    font-family: $abee;
+                    font-size: 50px;
+                    font-weight: 400;
+                    line-height: 59.1px;
+                    text-align: left;
+                    color: #8693FF;
+                    
+                }
+
+                .rating {
+                    display: flex;
+                    gap: 5px;
+                }
+
+                .star {
+                    width: 36px;
+                    height: 36px;
+                    display: inline-block;
+                    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+                }
+
+                .yellow {
+                    background-color: $yellow;
+                }
+
+                .gray {
+                    background-color: #E4E4E4;
+                }
+
+                .half-yellow-gray {
+                    background: linear-gradient(to right, $yellow 50%, gray 50%);
+                }
+            }
+            .level_card_body{
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: 29px;
+                h2{
+                   
+                    font-family: $gilroy;
+                    font-size: 20px;
+                    font-weight: 400;
+                    line-height: 23.2px;
+                    text-align: left;
+                    color: #66428A;
+                    width: 157px;
+                    span{
+                        font-family: $gilroy;
+                        font-size: 22px;
+                        font-weight: 500;
+                        line-height: 25.89px;
+                        text-align: left;
+                        color: #66428A;
+                         
+                    }
+                    img{
+                        width: 17px !important;
+                    }
+
+                }
+                img{
+                    width: 61px;
+                   
+                }
+                .qulify_area{
+                    ul{
+                        li{
+                            font-family: $gilroy;
+                            font-size: 15px;
+                            font-weight: 400;
+                            line-height: 17.4px;
+                            text-align: left;
+                            color: #242424;
+                            display: flex;
+                            justify-content: flex-start;
+                            align-items: center;
+                            column-gap: 7px;
+                            text-transform: capitalize;
+                            margin-bottom: 9px;
+                            &:last-child{
+                                margin-bottom: 0;
+                            }
+                            .star {
+                                width: 8px;
+                                height: 8px;
+                                display: inline-block;
+                                clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+                            }
+            
+                            .yellow {
+                                background-color: $yellow;
+                            }
+            
+                            .gray {
+                                background-color: #E4E4E4;
+                            }
+                        }
+                    }
+                }
+            }
+            .level_card_footer{
+                border-top: 1px solid #D7DBFF;
+                margin-top: 23px;
+                padding-top: 16px;
+                p{
+                    font-family: $gilroy;
+                    font-size: 15px;
+                    font-weight: 400;
+                    line-height: 17.4px;
+                    text-align: left;
+                    color: #A0A3BD;
+
+                }
+            }
+        }
+    }
+    .unlock_card{
+        position: relative;
+        .unlock_mask{
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background: rgba(234, 234, 234, 0.6);
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            img{
+                width: 106px;
+            }
+
+
+        }
+    }
+}

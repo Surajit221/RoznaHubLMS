@@ -1,0 +1,151 @@
+/* filter side bar start  */
+#popSidebar {
+  position: fixed;
+  top: 0;
+  right: -586px; /* Start with the sidebar hidden */
+  width: 586px;
+  height: 100%;
+  background-color: white;
+  z-index: 2;
+  transition: right 0.3s ease-in-out;
+  padding: 100px 64px;
+  overflow: auto !important;
+}
+
+#popSidebarOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  z-index: 1;
+}
+
+.pop-sidebar-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filters-and-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filters-and-icon img {
+  border-radius: 10px;
+  background: #afc5ef;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.filters-and-icon p {
+  margin: 0;
+  gap: 20px;
+  color: #000;
+  font-family: Gilroy;
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.save-btn {
+  border-radius: 10px;
+  background: #314c80;
+  display: inline-flex;
+  padding: 15px 30px;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  text-align: center;
+  font-family: "Gilroy", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+.input-area-pop-sidebar {
+  margin-top: 55px;
+}
+.input-area-pop-sidebar .inputs-and-levels {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+ 
+
+.arrow-icon-in-select-input {
+  position: absolute;
+  /* border: 2px solid red; */
+  bottom: 46px;
+  right: 25px;
+  z-index: 2;
+  cursor: pointer;
+}
+.input-area-pop-sidebar .inputs-and-levels label {
+  color: #636363;
+  font-family: Gilroy;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin-bottom: 16px;
+}
+
+.input-area-pop-sidebar .inputs-and-levels input {
+  border-radius: 10px;
+  margin-bottom: 30px;
+  padding: 18px;
+  width: 100%;
+  background: #eff3fc;
+}
+
+.input-area-pop-sidebar .inputs-and-levels input::placeholder {
+  color: #8f8f8f;
+  font-family: Gilroy;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  text-transform: capitalize;
+}
+
+.inputs-and-levels select {
+  border-radius: 10px;
+  margin-bottom: 30px;
+  padding: 18px;
+  width: 100%;
+  background: #eff3fc;
+  appearance: none;
+  position: relative;
+}
+
+.inputs-and-levels select::before {
+  content: "\2193"; /* Unicode arrow character (downwards arrow) */
+  position: absolute;
+  top: 50%;
+  right: 10px; /* Adjust the right spacing as needed */
+  transform: translateY(-50%);
+  font-size: 18px; /* Adjust the font size as needed */
+  color: #ee0808 !important; /* Adjust the color as needed */
+  pointer-events: none; /* Allow clicking through the arrow */
+  padding-right: 30px !;
+}
+
+.inputs-and-levels select:focus + ::before {
+  color: #007bff; /* Change color on focus */
+}
+
+@media (max-width: 586px) {
+  #popSidebar {
+    width: 90%;
+    padding: 100px 34px;
+  }
+}
+
+/* filter sidebar end  */
