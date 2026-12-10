@@ -200,6 +200,17 @@
                                             Report
                                         </a>
                                     </li>
+                                    <li class="list-item">
+                                        <a href="{{ url('teacher/rozna_l_r_reader_report') }}" class="list-link">
+                                            <span class="icon">
+                                                <img src="{{ URL::asset('assets/l_r/images/document-text-dark.svg') }}"
+                                                    alt="Report" class="non-active">
+                                                <img src="{{ URL::asset('assets/l_r/images/document-text.svg') }}"
+                                                    alt="Report" class="active">
+                                            </span>
+                                            Reader Report
+                                        </a>
+                                    </li>
                                 </ul>
                             </div>
                         </div>

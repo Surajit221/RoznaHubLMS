@@ -1,4 +1,55 @@
 @extends('teacher.layout.teacher')
+@push('css')
+    <style>
+        .app-card {
+
+            width: 100%;
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(46, 73, 105, 0.12);
+            overflow: hidden;
+        }
+
+        .phone-mock {
+            background: #fff;
+            border-radius: 1rem;
+            width: 240px;
+            height: 480px;
+            box-shadow: 0 8px 30px rgba(18, 38, 63, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .screenshot {
+            width: 90%;
+            height: 86%;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #ffffff 0%, #f6fbff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .store-badge img {
+            height: 50px;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .store-badge img:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .phone-mock {
+                width: 180px;
+                height: 360px
+            }
+        }
+    </style>
+@endpush
 @section('main-content')
     <div class="full_page_overlay2"></div>
     <div class="main-content">
@@ -10,10 +61,10 @@
                     <div class="select-courses-here">
 
                         <!-- <input type="search" class="assignment-list-search quizz-search-input" placeholder="Test">
-                                            <span class="assignment-search-list-dropdown ">
-                                                <i class="fa-solid fa-angle-down"></i>
+                                                    <span class="assignment-search-list-dropdown ">
+                                                        <i class="fa-solid fa-angle-down"></i>
 
-                                            </span> -->
+                                                    </span> -->
                     </div>
                     {{-- <form action="/teacher/space_join">
                         <div class="add-speac-btn" style="display: flex">
@@ -28,7 +79,57 @@
                 </div>
         </section>
 
+        <div class="card app-card">
+            <div class="row g-0">
+                <div class="col-md-12 p-5 d-flex flex-column justify-content-center">
+                    <h1 class="h3 mb-3">Get the <span class="text-primary">Elevate App</span></h1>
+                    <!--<p class="text-muted mb-4">Fast, secure and delightful — the best way to manage your tasks, connect with friends and track your progress. Available on Android, iPhone, macbook and windows.</p>-->
 
+                    <div class="d-flex gap-3 flex-wrap">
+                        <!-- Google Play badge -->
+
+                        @if (Auth::user()->type == 1)
+                            <a class="store-badge"
+                                href="https://play.google.com/store/apps/details?id=com.roznahub.books.org" target="_blank"
+                                aria-label="Get it on Google Play">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                                    alt="Get it on Google Play">
+                            </a>
+
+                            <!-- App Store badge -->
+                            <a class="store-badge" href="https://apps.apple.com/in/app/roznahub/id6752791380"
+                                target="_blank" aria-label="Download on the App Store">
+                                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                                    alt="Download on the App Store">
+                            </a>
+                        @endif
+                        @if (Auth::user()->type == 2)
+                            <!-- Microsoft Store badge -->
+                            <a class="store-badge"
+                                href="https://apps.microsoft.com/detail/9NG2130LSP3T?hl=en-us&gl=IN&ocid=pdpshare"
+                                target="_blank" aria-label="Get it from Microsoft">
+                                <img src="https://developer.microsoft.com/en-us/store/badges/images/English_get-it-from-MS.png"
+                                    alt="Get it from Microsoft">
+                            </a>
+
+                            <a class="store-badge" href="https://apps.apple.com/us/app/roznahub-elevate/id6754364149?mt=12"
+                                target="_blank" aria-label="Download on the App Store">
+                                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                                    alt="Download on the App Store">
+                            </a>
+                        @endif
+                    </div>
+
+                    <!--<p class="mt-4 text-muted small">By downloading you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>-->
+                </div>
+
+                <!--<div class="col-md-6 d-flex align-items-center justify-content-center p-4">-->
+                <!--  <div class="phone-mock">-->
+                <!--    <div class="screenshot">App screenshot</div>-->
+                <!--  </div>-->
+                <!--</div>-->
+            </div>
+        </div>
         <!-- Hero banner end -->
 
         <!--speac card area start -->

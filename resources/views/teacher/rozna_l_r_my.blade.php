@@ -52,6 +52,7 @@
         .popupMenu ul li a:hover {
             background-color: #ddd;
         }
+
         .profile-cir-img {
             max-width: 34px;
             max-height: 34px;
@@ -73,7 +74,8 @@
             border: 2px solid #FFFFFF;
             border-radius: 50%;
         }
-        .r_like{
+
+        .r_like {
             cursor: pointer;
         }
     </style>
@@ -200,6 +202,17 @@
                                             Report
                                         </a>
                                     </li>
+                                    <li class="list-item">
+                                        <a href="{{ url('teacher/rozna_l_r_reader_report') }}" class="list-link">
+                                            <span class="icon">
+                                                <img src="{{ URL::asset('assets/l_r/images/document-text-dark.svg') }}"
+                                                    alt="Report" class="non-active">
+                                                <img src="{{ URL::asset('assets/l_r/images/document-text.svg') }}"
+                                                    alt="Report" class="active">
+                                            </span>
+                                            Reader Report
+                                        </a>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
@@ -228,11 +241,12 @@
                                         <button class="btn btn-profile dropdown-toggle" type="button"
                                             data-bs-toggle="dropdown" aria-expanded="false">
                                             <div class="profile-img-wrapper">
-                                                <img class="profile-cir-img" src="{{Auth::user()->profile}}" alt="{{Auth::user()->name}}">
+                                                <img class="profile-cir-img" src="{{ Auth::user()->profile }}"
+                                                    alt="{{ Auth::user()->name }}">
                                             </div>
                                             <div class="profile-text">
                                                 <span class="msg"> &nbsp; &nbsp; &nbsp; Welcome back,</span>
-                                                <span class="name">  &nbsp; &nbsp; {{Auth::user()->name}}</span>
+                                                <span class="name"> &nbsp; &nbsp; {{ Auth::user()->name }}</span>
                                             </div>
                                         </button>
                                         <ul class="dropdown-menu">
@@ -240,7 +254,8 @@
                                                 <div class="dropdown-top">
                                                     <a href="{{ url('teacher/profile') }}">
                                                         <div class="profile-img">
-                                                            <img src="{{Auth::user()->profile}}" class="profile-big-cir-img">
+                                                            <img src="{{ Auth::user()->profile }}"
+                                                                class="profile-big-cir-img">
                                                         </div>
                                                         <h5 class="name">{{ Auth::user()->name }}
                                                         </h5>
@@ -324,7 +339,8 @@
                                                                                     </option>
                                                                                     <option value="Level 6">Level 6
                                                                                     </option>
-                                                                                    <option value="university">University
+                                                                                    <option value="university">
+                                                                                        University
                                                                                     </option>
                                                                                 </select>
                                                                             </div>
@@ -727,23 +743,29 @@
         $(document).on('click', '.r_cover', function() {
             var id = $(this).data('id');
             var uid = $(this).data('uid');
-            window.location = "/teacher/create_resource/step1?id=" + id;
+            var type = $(this).data('type');
+            var path = $(this).data('path');
+            if (type == 3) {
+                window.location = "/teacher/create_resource/step1?id=" + id + "&rid=" + path;
+            } else {
+                window.location = "/teacher/create_resource/step1?id=" + id;
+            }
         })
 
         $(document).on('click', '.r_like', function() {
             var id = $(this).data('id');
             var like = $(this).data('like');
             var action = $(this).data('action');
-            if(action==1){
-                $('#like_'+id).text(like+1);
-                $(this).attr("src", "{{url('assets/l_r/images/icon/like.png')}}");
+            if (action == 1) {
+                $('#like_' + id).text(like + 1);
+                $(this).attr("src", "{{ url('assets/l_r/images/icon/like.png') }}");
                 $(this).data('action', '0');
-                $(this).data('like', like+1);
-            }else{
-                $('#like_'+id).text(like-1);
-                $(this).attr("src", "{{url('assets/l_r/images/icon/unlike.png')}}");
+                $(this).data('like', like + 1);
+            } else {
+                $('#like_' + id).text(like - 1);
+                $(this).attr("src", "{{ url('assets/l_r/images/icon/unlike.png') }}");
                 $(this).data('action', '1');
-                $(this).data('like', like-1);
+                $(this).data('like', like - 1);
             }
             $.ajax({
                 url: '/resources_like',
@@ -758,11 +780,11 @@
         $(document).on('click', '.r_fev', function() {
             var id = $(this).data('id');
             var action = $(this).data('action');
-            if(action==1){
-                $(this).attr("src", "{{url('assets/l_r/images/icon/heart_fill.png')}}");
+            if (action == 1) {
+                $(this).attr("src", "{{ url('assets/l_r/images/icon/heart_fill.png') }}");
                 $(this).data('action', '0');
-            }else{
-                $(this).attr("src", "{{url('assets/l_r/images/icon/heart.png')}}");
+            } else {
+                $(this).attr("src", "{{ url('assets/l_r/images/icon/heart.png') }}");
                 $(this).data('action', '1');
             }
             $.ajax({
@@ -786,7 +808,7 @@
                 })
                 .then((willDelete) => {
                     if (willDelete) {
-                        window.location = '/teacher/resource_delete?id='+id;
+                        window.location = '/teacher/resource_delete?id=' + id;
                     }
                 });
         })

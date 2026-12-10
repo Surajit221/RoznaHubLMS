@@ -23,6 +23,10 @@
     <link rel="stylesheet" href="{{ URL::asset('assets/l_r/css/common.css') }}">
     <title>Rozna Hub</title>
     <style>
+        .select2-results__option--disabled {
+            display: none;
+        }
+
         .full_page_overlay {
             position: fixed;
             width: 100%;
@@ -43,10 +47,17 @@
 </head>
 
 <body>
-    <div class="full_page_overlay">
-        <div class="spinner-border text-dark" style="width: 3rem; height: 3rem;" role="status"><span
-                class="visually-hidden">Loading...</span></div>
+    <div class="full_page_overlay" style="text-align:center;">
+    <div>
+        <div class="spinner-border text-dark" style="width: 3rem; height: 3rem;" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+
+        <div id="progressText" style="margin-top:10px; margin-left:10px; font-size:18px; font-weight:bold;">
+            0%
+        </div>
     </div>
+</div>
     <div class="wrapper">
         <div class="page-container">
             <div class="container-fluid no-padding">
@@ -143,13 +154,13 @@
                                                     <select class="form-select form-control custom-select"
                                                         id="content_level" aria-label="Default select example">
                                                         <option value="">--Select Level--</option>
-                                                        <option value="Level 1">Level 1</option>
-                                                        <option value="Level 2">Level 2</option>
-                                                        <option value="Level 3">Level 3</option>
-                                                        <option value="Level 4">Level 4</option>
-                                                        <option value="Level 5">Level 5</option>
-                                                        <option value="Level 6">Level 6</option>
-                                                        <option value="university">University</option>
+                                                        <option value="Level 1">Level 1 (pre-A1)</option>
+                                                        <option value="Level 2">Level 2 (A1)</option>
+                                                        <option value="Level 3">Level 3 (A1-A2)</option>
+                                                        <option value="Level 4">Level 4 (B1 low)</option>
+                                                        <option value="Level 5">Level 5 (B1-B2)</option>
+                                                        <option value="Level 6">Level 6 (B2)</option>
+                                                        <option value="university">University (B2-C1)</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -161,13 +172,14 @@
                                                         id="lr_collections" aria-label="Default select example">
                                                         <option value="">--Select collection--</option>
                                                         @foreach ($collection as $item)
-                                                        @php
-                                                            $anme = $item->name;
+                                                            @php
+                                                                $anme = $item->name;
 
-                                                        @endphp
-                                                        <option value="{{ $anme }}">{{ $anme }}
-                                                        </option>
-                                                    @endforeach
+                                                            @endphp
+                                                            <option value="{{ $anme }}"
+                                                                data-name="{{ $anme }}">{{ $anme }}
+                                                            </option>
+                                                        @endforeach
                                                     </select>
                                                 </div>
                                             </div>
@@ -290,27 +302,47 @@
                                                 </div>
                                             </div>
                                         </div>
-
-                                        <div class="card" id="pdf_layout" style="display: none">
-                                            <div class="card-body">
-                                                <div class="row">
-                                                    <div class="col-sm-6 col-lg-3">
-                                                        <div class="file_upload replace_pdf">
-                                                            <img src="{{ URL::asset('assets/l_r/images/icon/bi_file-pdf.svg') }}"
-                                                                alt="" srcset="">
-                                                            <p>Upload PDF</p>
-                                                        </div>
-                                                    </div>
-                                                    <input type="file" accept=".pdf" id="pdfInput"
-                                                        style="display: none">
-                                                    <div class="col-12 new-assignment">
-                                                        <a target="_blank" id="pdf_view" rel="noopener noreferrer"
-                                                            style="display: none">View Pdf</a>
-                                                    </div>
+                                        <div class="row" style="display: none">
+                                            <div class="col-sm-6 col-lg-3">
+                                                <div class="file_upload replace_pdf">
+                                                    <img src="{{ URL::asset('assets/l_r/images/icon/bi_file-pdf.svg') }}"
+                                                        alt="" srcset="">
+                                                    <p>Upload PDF</p>
                                                 </div>
                                             </div>
+                                            <input type="file" accept=".pdf" id="pdfInput"
+                                                style="display: none">
+                                            <div class="col-12 new-assignment">
+                                                <a target="_blank" id="pdf_view" rel="noopener noreferrer"
+                                                    style="display: none">View
+                                                    Pdf</a>
+                                            </div>
                                         </div>
+                                        @if (request()->rid && request()->rid != 'undefined')
+                                            <div class="card" id="pdf_views" style="display: block">
+                                                <div class="card-body">
+                                                    <a class="btn btn-ternary"
+                                                        href="/reader/{{ request()->rid }}?lid={{ request()->id }}"
+                                                        target="_blank">View Book</a>
+                                                </div>
+                                            </div>
+                                            <div class="card" id="pdf_layout" style="display: none">
+                                                <div class="card-body">
 
+                                                    <button class="btn btn-ternary"
+                                                        onclick="genarateBook()">Regenarate
+                                                        Book</button>
+                                                </div>
+                                            </div>
+                                        @else
+                                            <div class="card" id="pdf_layout" style="display: none">
+                                                <div class="card-body">
+
+                                                    <button class="btn btn-ternary" onclick="genarateBook()">Genarate
+                                                        Book</button>
+                                                </div>
+                                            </div>
+                                        @endif
                                         <div class="row mt-5 mb-5">
                                             <div class="col-12">
                                                 <div class="content_area">
@@ -1023,10 +1055,46 @@
                     $('#youtube_layout').css('display', 'none');
                     $('#audio_layout').css('display', 'none');
                 }
-
+                changeCollection(type);
                 updateResourse('type', type);
 
             })
+
+            function changeCollection(type) {
+
+                let options = document.querySelectorAll('#lr_collections option');
+                let select = document.getElementById('lr_collections');
+
+                options.forEach(option => {
+
+                    if (option.value === "") {
+                        option.style.display = 'block';
+                        option.disabled = false;
+                        return;
+                    }
+
+                    let name = option.getAttribute('data-name');
+
+                    if (type == "3") {
+
+                        if (name === 'Fiction' || name === 'Non-fiction') {
+                            option.style.display = 'block';
+                            option.disabled = false;
+                        } else {
+                            option.style.display = 'none';
+                            option.disabled = true;
+                        }
+
+                    } else {
+                        option.style.display = 'block';
+                        option.disabled = false;
+                    }
+
+                });
+
+                // reset selection
+                select.value = "";
+            }
 
             $(document).on('change', '#content_privacy', function(e) {
                 // alert('ok');
@@ -1068,7 +1136,7 @@
                 if (collection != '') {
 
                     $('.collection_checkbox').prop('checked', true);
-                   // $('#level2').html(level);
+                    // $('#level2').html(level);
                 } else {
                     $('.collection_checkbox').prop('checked', false);
                 }
@@ -1227,6 +1295,85 @@
                 }
 
             })
+
+            function genarateBook() {
+
+                Swal.fire({
+                    title: "Are you sure?",
+                    text: "want to genarate book!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Yes, genarate it!"
+                }).then((result) => {
+                    if (result.isConfirmed)
+                        if (title == '' || category == '' ||
+                            type == '' || level == '') {
+                            Swal.fire({
+                                title: "All fields are required",
+                                icon: "warning",
+                                confirmButtonColor: "#3085d6",
+                                confirmButtonText: "OK"
+                            })
+                        } else {
+                            $('.full_page_overlay').css('display', 'block');
+                            $.ajax({
+                                url: '/api/reader/generate-full',
+                                method: 'post',
+                                data: {
+                                    _token: '{{ csrf_token() }}',
+                                    id: '{{ request()->id }}',
+                                    title,
+                                    level,
+                                    word_count: 200
+                                },
+                                success: function(d) {
+                                    checkProgress();
+                                    //$('.full_page_overlay').css('display', 'none');
+                                    // $('#pdf_layout').css('display', 'none');
+                                    // $('#pdf_views').css('display', 'block');
+                                    // window.location =
+                                    //     `/teacher/create_resource/step1?id={{ request()->id }}&rid=${d.id}`;
+                                    console.log(d);
+                                },
+                                error: function(d) {
+                                    $('.full_page_overlay').css('display', 'none');
+                                    Swal.fire({
+                                        title: "Failed",
+                                        icon: "error",
+                                        message: d.message ?? ""
+                                    })
+                                    console.log(d);
+                                }
+                            });
+                        }
+                });
+            }
+
+            function checkProgress() {
+                $.ajax({
+                    url: '/api/reader/checkProgress',
+                    method: 'get',
+                    data: {
+                        id: '{{ request()->id }}'
+                    },
+                    success: function(d) {
+                        console.log(d);
+                        if (d.progress >= 100) {
+                            window.location =
+                                `/teacher/create_resource/step1?id={{ request()->id }}&rid=${d.path}`;
+                        } else {
+                            $('#progressText').html(d.progress + '%');
+                            setTimeout(checkProgress, 2000);
+                        }
+                    },
+                    error: function(d) {
+                        console.log(d);
+                        setTimeout(checkProgress, 3000);
+                    }
+                });
+            }
         </script>
 </body>
 

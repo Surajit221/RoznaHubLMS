@@ -1,0 +1,503 @@
+/* * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    color: #fff;
+}
+
+.screen {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #1f73ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.screen::after {
+    content: "";
+    position: absolute;
+    right: -20%;
+    bottom: -20%;
+    width: 80%;
+    height: 140%;
+    background: #3b86ff;
+    transform: rotate(-40deg);
+    transform-origin: center;
+    pointer-events: none;
+}
+
+.top-bar {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 20px;
+}
+
+.join-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 999px;
+    font-size: 14px;
+}
+
+.join-pill .code {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #111;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.logo {
+    position: absolute;
+    right: 32px;
+    top: 22px;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.question-title {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 400;
+    margin-bottom: 48px;
+}
+
+.question-title .current {
+    font-weight: 700;
+}
+
+.question-title .total {
+    font-weight: 700;
+}
+
+.waiting {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+.bottom-bar {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.left-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.circle-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    font-size: 16px;
+}
+
+.circle-btn span {
+    font-size: 18px;
+}
+
+.start-btn {
+    border-radius: 999px;
+    border: none;
+    padding: 10px 22px;
+    background: rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    color: #fff;
+    font-size: 14px;
+}
+
+.thumb-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .bottom-bar {
+        padding: 0 16px;
+    }
+
+    .logo {
+        right: 16px;
+    }
+}
+
+
+.content-card {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.2s;
+    justify-content: center;
+}
+
+.content-card:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+.content-text {
+    font-size: 1.8rem;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.content-img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 50%;
+}
+
+.youtube_player{
+    max-width: 100%;
+} */
+
+
+/* 1. RESET & BASE */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent; /* Removes blue highlight on mobile tap */
+}
+
+body {
+    font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+    height: 100vh;
+    height: 100dvh; /* Dynamic Viewport Height for mobile browsers */
+    overflow: hidden;
+    color: #fff;
+    background: #1f73ff;
+}
+
+/* 2. MAIN LAYOUT */
+.screen {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, #1f73ff 0%, #0d5adb 100%);
+}
+
+/* Decorative background strip */
+.screen::after {
+    content: "";
+    position: absolute;
+    right: -30%;
+    bottom: -20%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    transform: rotate(-35deg);
+    pointer-events: none;
+}
+
+/* 3. TOP BAR */
+.top-bar {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 20px;
+    min-height: 60px;
+}
+
+.join-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px 6px 16px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 999px;
+    font-size: 13px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.1);
+    max-width: 90%;
+}
+
+.join-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.join-pill .code {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #fff;
+    color: #1f73ff;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+.logo {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0.8;
+    text-transform: uppercase;
+}
+
+/* 4. CONTENT AREA */
+.content {
+    flex: 1; /* Takes up remaining vertical space */
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    overflow-y: auto; /* Allows scrolling if content is too tall on small phones */
+}
+
+.content-card {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Responsive Typography using Clamp */
+.question-title {
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.1;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.content-text {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 500;
+    margin-top: 20px;
+    line-height: 1.4;
+}
+
+.waiting-text {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    opacity: 0.9;
+}
+
+.player-count {
+    background: rgba(255,255,255,0.2);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+/* Responsive Images */
+.content-img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    /* Limit height so it doesn't push buttons off screen on mobile */
+    max-height: 45vh;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    object-fit: contain;
+}
+
+/* Responsive Video Wrapper */
+.video-wrapper {
+    width: 100%;
+    max-width: 800px;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    aspect-ratio: 16 / 9; /* Enforces correct aspect ratio */
+}
+
+.youtube_player {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* 5. BOTTOM BAR */
+.bottom-bar {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    padding: 16px 24px 32px 24px; /* Extra bottom padding for iPhone Home bar */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to top, rgba(0,0,0,0.1), transparent);
+}
+
+.left-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Button Styles */
+.circle-btn {
+    width: 48px; /* Larger touch target for mobile */
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    transition: transform 0.1s;
+    backdrop-filter: blur(4px);
+}
+
+.circle-btn:active {
+    transform: scale(0.95);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.start-btn {
+    border-radius: 999px;
+    border: none;
+    padding: 0 24px;
+    height: 48px; /* Match height of circle buttons */
+    background: #fff;
+    color: #1f73ff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.1s;
+    white-space: nowrap;
+}
+
+.start-btn:active {
+    transform: scale(0.96);
+}
+
+.thumb-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    color: #fff;
+    backdrop-filter: blur(4px);
+}
+
+/* 6. MOBILE SPECIFIC OVERRIDES */
+@media (max-width: 600px) {
+    .logo {
+        display: none; /* Hide logo on small screens to prioritize content */
+    }
+
+    .join-pill {
+        margin: 0 auto; /* Center perfectly */
+        font-size: 12px;
+        padding: 4px 4px 4px 12px;
+    }
+
+    .join-text span:first-child {
+        display: none; /* Hide "Join at" text on very small screens */
+    }
+    .join-text::after {
+        content: "roznahub.com";
+    }
+
+    .bottom-bar {
+        padding: 12px 16px 24px 16px;
+    }
+
+    .circle-btn, .thumb-btn {
+        width: 42px;
+        height: 42px;
+    }
+
+    .start-btn {
+        height: 42px;
+        padding: 0 16px;
+        font-size: 14px;
+    }
+
+    /* Adjust content spacing */
+    .content {
+        justify-content: center;
+        padding-bottom: 80px; /* Prevent content from hiding behind bottom bar */
+    }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}

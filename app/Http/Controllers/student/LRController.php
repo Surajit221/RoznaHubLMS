@@ -74,7 +74,7 @@ class LRController extends Controller
                 ->where('lr_resources.level', $data->level)
                 ->select('lr_resources.*', 'hub_users.name as user')
                 ->get();
-        }else{
+        } else {
             $res = $v;
         }
         return view('student.lr_assignment_view', compact('data', 'res'));
@@ -117,7 +117,7 @@ class LRController extends Controller
                 //$a->cid = $as->cid;
                 $a->uid = Auth::user()->uid;
                 $a->att = 1;
-                $a->word = $resource->word_count;
+                $a->word = 0;
                 $a->start = date('Y-m-d H:i:s');
                 $a->save();
                 $unique = $a->id;
@@ -164,7 +164,7 @@ class LRController extends Controller
             $a->cid = $as->cid;
             $a->uid = Auth::user()->uid;
             $a->att = $attempt + 1;
-            $a->word = $resource->word_count;
+            $a->word = 0;
             $a->start = date('Y-m-d H:i:s');
             $a->save();
             $unique = $a->id;
@@ -180,10 +180,10 @@ class LRController extends Controller
 
         $qus = DB::table('lr_questions')
             ->where('resource_id', $resource->id);
-            if($as->q_type != 'all'){
-                $qus = $qus->where('type', $as->q_type);
-            }
-            $qus = $qus->limit($limt);
+        if ($as->q_type != 'all') {
+            $qus = $qus->where('type', $as->q_type);
+        }
+        $qus = $qus->limit($limt);
         if ($as->randomize == 1) {
             $qus = $qus->inRandomOrder();
         }
@@ -243,24 +243,31 @@ class LRController extends Controller
 
     public function quiz_submit($unique, $total)
     {
-
         $score = DB::table('answers')
             ->where('unique_key', $unique)
             ->sum('pass');
-
+        $pass = 0;
         $a = AnswerAttempt::find($unique);
+        $resource = Resource::find($a->rid);
         $a->score = $score;
         $a->total = $total;
+        if ($score == $total) {
+            $a->word = $resource->word_count;
+            $pass = 1;
+        }
         $a->end = date('Y-m-d H:i:s');
         $a->update();
 
         Session::remove('quiz');
 
         if ($a->sid) {
-            return redirect('/student/self_paces_view/' . $a->sid);
+            $url = '/student/self_paces_view/' . $a->sid;
+            //return redirect('/student/self_paces_view/' . $a->sid);
         } else {
-            return redirect('/student/lr_assinment_view/' . $a->aid);
+            $url = '/student/lr_assinment_view/' . $a->aid;
+            //return redirect('/student/lr_assinment_view/' . $a->aid);
         }
+        return compact('pass', 'url');
     }
 
     public function lr_reports(Request $request)
@@ -315,6 +322,20 @@ class LRController extends Controller
             // ->where('lr_resources.user_id', $data->thr_id)
             ->select('lr_resources.*', 'hub_users.name as user')
             ->get();
-        return view('student.self_paced_view', compact('data', 'res'));
+
+
+        $wscore = 0;
+        $ss = DB::table('answer_attempts')
+            ->where('sid', $id)
+            ->groupBy('rid')
+            ->get();
+        foreach ($ss as $rr) {
+            $wscore += $rr->word;
+        }
+
+        $current = $wscore;
+        $total = $data->words;
+        $progress = ($total > 0) ? round(($current / $total) * 100) : 0;
+        return view('student.self_paced_view', compact('data', 'res', 'progress', 'current', 'total'));
     }
 }

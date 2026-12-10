@@ -13,10 +13,12 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('resources_videos', function (Blueprint $table) {
+        Schema::create('reader_vocabs', function (Blueprint $table) {
             $table->id();
-            $table->string('aid');
-            $table->string('rid');
+            $table->foreignId('reader_id');
+            $table->foreignId('user_id');
+            $table->string('vocab')->nullable();
+            $table->integer('correct')->default(0);
             $table->timestamps();
         });
     }
@@ -28,6 +30,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('resources_videos');
+        Schema::dropIfExists('reader_vocabs');
     }
 };

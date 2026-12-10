@@ -13,13 +13,12 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('space_quizzes', function (Blueprint $table) {
+        Schema::create('reader_progress', function (Blueprint $table) {
             $table->id();
-            $table->string('uid');
-            $table->string('cid');
-            $table->integer('answer');
-            $table->integer('pass');
-            $table->text('answer_text')->nullable();
+            $table->foreignId('reader_id');
+            $table->foreignId('user_id');
+            $table->integer('current_page')->default(1);
+            $table->integer('completed')->default(0);
             $table->timestamps();
         });
     }
@@ -31,6 +30,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('space_quizzes');
+        Schema::dropIfExists('reader_progress');
     }
 };

@@ -1489,6 +1489,59 @@
         </div>
     </div>
 
+    <div class="modal fade" id="shareScreen2" role="dialog" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+
+                    <span class="addday-cross-area" data-bs-dismiss="modal"><img
+                            src="/assets/images/create-cource/cross.svg" alt=""></span>
+                </div>
+                <div class="modal-body">
+                    <div class="share_screen">
+                        <div class="row">
+                            <div class="col-lg-5">
+                                <div class="qr_code_area" id="invite_img2">
+                                    <!-- qr code image -->
+                                    {{-- <img src="/assets/space/images/qr_code_big.png" alt=""> --}}
+                                </div>
+                            </div>
+                            <div class="col-lg-7">
+                                <!-- invite way area -->
+                                <div class="invitation_by_link_area">
+                                    <div class="invitation_item" style=" word-break: break-word;">
+                                        <a href="#!" id="invitation-urls22">
+
+                                        </a>
+                                        <button onclick="copylink3()">
+                                            <img src="/assets/space/images/copy_icon.svg" alt="">
+                                        </button>
+                                    </div>
+                                    {{-- <div class="invitation_item">
+                                        <a href="#!">
+                                            Email Invitation
+                                        </a>
+                                        <button>
+                                            <img src="/assets/space/images/email.svg" alt="">
+                                        </button>
+                                    </div> --}}
+
+                                    <!-- download link -->
+                                    <a class="downloadqr" href="#!" onclick="qrGen2(1)">
+                                        Download QR Code
+                                    </a>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" id="image_full2" role="dialog" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-xl">
             <div class="modal-content">
@@ -3659,6 +3712,7 @@
                     _token: '{{ csrf_token() }}',
                     id: id,
                     load: load,
+                    cid: '{{request()->cid}}'
                 },
                 dataType: 'json',
                 success: function(data) {
@@ -3737,6 +3791,70 @@
         }
 
         loadPost();
+        var cdata = '';
+        function openContentqrlink(id){
+            var skey = '{{ $data->skey }}';
+            cdata = '{{ env('APP_URL') }}space_content_view?id=' + skey+'&cid='+id;
+            $('#invitation-urls22').text(cdata);
+            qrGen2();
+        }
+
+        function qrGen2(download=0){
+            var size = 200;
+            if (download == 1) {
+                window.location = '/api/qr_data_download?data=' + cdata;
+            } else {
+                $('#invite_img2').html('<h1>Loading...</h1>');
+                $.ajax({
+                    url: '/api/generateQRCode',
+                    method: 'post',
+                    data: {
+                        data: cdata,
+                        size: size,
+                        download
+                    },
+                    dataType: 'text',
+                    success: function(res) {
+
+                        $('#invite_img2').html(res + '<br><a target="_blank" href="' + cdata + '>' + cdata +
+                            '</a>');
+                        $('#invite_download2').attr('href', cdata);
+                        //$('#invite_title2').text('Invitation');
+                        //loadPost();
+                    }
+                });
+            }
+
+            // var text = "{{env('APP_URL')}}teacher/content_space_view/{{request()->id}}?cid="+id;
+            // if (navigator.clipboard && navigator.clipboard.writeText) {
+            // // Modern async API
+            // return navigator.clipboard.writeText(text);
+            // } else {
+            // // Fallback for older browsers
+            // var tempInput = $('<textarea>');
+            // $('body').append(tempInput);
+            // tempInput.val(text).select();
+            // document.execCommand('copy');
+            // tempInput.remove();
+            // return Promise.resolve();
+            // }
+        }
+
+        function copylink3() {
+            toastr.info('Invition link copy!', 'Copy');
+            $('#invitation-urls22').html(
+                '<input type="text" id="invitation-urls" value="'+cdata+'">'
+            );
+            var tempInput = $('#invitation-urls').select();
+            tempInput[0].setSelectionRange(0, 99999); // For mobile devices
+
+            // Copy the selected text to the clipboard
+            document.execCommand("copy");
+            // $('#link_id').click();
+            //Remove the temporary input element
+            tempInput.remove();
+            $('#invitation-urls22').html(cdata);
+        }
 
         function loadSlides(con){
             $('#cardList').html('');

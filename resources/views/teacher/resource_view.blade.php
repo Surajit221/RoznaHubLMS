@@ -55,7 +55,8 @@
                             class="position-absolute left-0 d-none d-lg-block" width="34" height="100"> --}}
                         <div class="quiz-card ms-lg-5">
                             <div class="row">
-                                <div class="col-md-7 position-relative">
+                                <div class="col-md-12 position-relative">
+                                    <h6 class="mb-0">{{ $data->word_count }} words</h6>
                                     {{-- <img src="{{url('assets/images/quiz.png')}}" class="img-fluid w-100" width="690" height="100">
                                     <img src="{{url('assets/images/icon/lets-icons_video-fill.svg')}}" class="img-fluid play-button" width="58"
                                         height="58">
@@ -79,15 +80,22 @@
                                             frameborder="0" allowfullscreen></iframe>
                                     @endif
                                     @if ($data->type == 3)
-                                        <embed src="{{ asset($data->additional_file) }}" type="application/pdf"
-                                            width="100%" height="600px" />
+                                    <a href="/reader/{{ $data->path }}?lid={{$data->id}}" class="btn btn-success btn-sm px-2 py-1 float-end me-3 mb-2">
+                                        ⛶ Full Screen
+                                    </a>
+
+                                        {{-- <embed src="{{ asset($data->additional_file) }}" type="application/pdf"
+                                            width="100%" height="600px" /> --}}
+                                            <iframe width="100%" height="750"
+                                            src="/reader/{{ $data->path }}?lid={{$data->id}}"
+                                            frameborder="0" allowfullscreen></iframe>
                                     @endif
                                     <h4 class="quiz-title">{{ $data->title }}</h4>
                                     <p>
                                         {!! $data->description !!}
                                     </p>
                                 </div>
-                                <div class="col-md-5">
+                                {{-- <div class="col-md-5">
                                     <div class="d-flex align-items-center justify-content-between">
                                         <h6 class="mb-0">{{ $data->word_count }} words</h6>
                                         <img src="{{ url('assets/images/icon/eye.svg') }}" class="img-fluid"
@@ -97,7 +105,7 @@
                                     <p class="mt-1 quiz-text" style="overflow-y: scroll; height: 80vh">
                                         {!! $data->content !!}
                                     </p>
-                                </div>
+                                </div> --}}
                             </div>
                         </div>
 

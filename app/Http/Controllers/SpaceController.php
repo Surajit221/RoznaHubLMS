@@ -934,13 +934,23 @@ class SpaceController extends Controller
         $u->space_data = 0;
         $u->space_data_type = 0;
         $u->update();
-        $con = DB::table('space_content')
+        if($request->cid){
+            $con = DB::table('space_content')
             ->leftJoin('hub_users', 'hub_users.id', '=', 'space_content.uid')
             ->leftJoin('hub_space', 'hub_space.id', '=', 'space_content.sid')
-            ->where('sid', $request->id)
+            ->where('space_content.id', $request->cid)
             ->select('space_content.*', 'hub_users.name', 'hub_users.profile', 'hub_space.like_btn', 'hub_space.comment', 'hub_space.rating', 'hub_space.check_btn', 'hub_space.check_value', 'hub_space.thr_id')
             ->orderBy('indexing', 'asc')
             ->get();
+        }else{
+            $con = DB::table('space_content')
+                ->leftJoin('hub_users', 'hub_users.id', '=', 'space_content.uid')
+                ->leftJoin('hub_space', 'hub_space.id', '=', 'space_content.sid')
+                ->where('sid', $request->id)
+                ->select('space_content.*', 'hub_users.name', 'hub_users.profile', 'hub_space.like_btn', 'hub_space.comment', 'hub_space.rating', 'hub_space.check_btn', 'hub_space.check_value', 'hub_space.thr_id')
+                ->orderBy('indexing', 'asc')
+                ->get();
+        }
         $s = Space::find($request->id);
         $data = '';
         foreach ($con as $c) {
@@ -1075,6 +1085,7 @@ class SpaceController extends Controller
                         <span></span>
                         </div>
                         </div>
+                        <label style="color: #CCCCCC; margin-top: 2px; margin-right: 10px; cursor: pointer" onclick="openContentqrlink(' . $c->id . ')" data-bs-toggle="modal" data-bs-target="#shareScreen2"><i class="fa fa-link"></i></label>
                         <label style="color: #CCCCCC; margin-top: 2px; margin-right: 10px">#&nbsp;'.$c->indexing.'</label>
                         <label class="switch">
                             <input type="checkbox" ' . $status . ' class="switch_c" data-id="' . $c->id . '">
@@ -1266,6 +1277,7 @@ class SpaceController extends Controller
                         <span></span>
                         </div>
                         </div>
+                         <label style="color: #CCCCCC; margin-top: 2px; margin-right: 10px; cursor: pointer" onclick="openContentqrlink(' . $c->id . ')" data-bs-toggle="modal" data-bs-target="#shareScreen2"><i class="fa fa-link"></i></label>
                          <label style="color: #CCCCCC; margin-top: 2px; margin-right: 10px">#&nbsp;'.$c->indexing.'</label>
                                 <label class="switch">
                                         <input type="checkbox" ' . $status . ' class="switch_c" data-id="' . $c->id . '">
@@ -1678,6 +1690,7 @@ class SpaceController extends Controller
                         <span></span>
                         </div>
                         </div>
+                         <label style="color: #CCCCCC; margin-top: 2px; margin-right: 10px; cursor: pointer" onclick="openContentqrlink(' . $c->id . ')" data-bs-toggle="modal" data-bs-target="#shareScreen2"><i class="fa fa-link"></i></label>
                         <label style="color: #CCCCCC; margin-top: 2px; margin-right: 10px">#&nbsp;'.$c->indexing.'</label>
                                     <label class="switch">
                                         <input type="checkbox" ' . $status . ' class="switch_c" data-id="' . $c->id . '">
@@ -4720,5 +4733,82 @@ class SpaceController extends Controller
         }
 
         return compact('error', 'msg');
+    }
+
+    public function space_content_view(Request $request){
+
+        $data = Space::where('skey', $request->id)->first();
+        $sid = $data->id;
+        return view('teacher.space_present', compact('data'));
+        if (Auth::check()) {
+            $s = Space::where('skey', $request->id)->first();
+            if ($s->layout == 2) {
+                return redirect('/teacher/content_space_view/' . $request->id.'?cid='.$request->cid);
+            } else {
+                return redirect('/teacher/wall_space_view/' . $request->id.'?cid='.$request->cid);
+            }
+        }
+
+        $output = shell_exec('getmac');
+        preg_match('/([0-9A-Fa-f-]{17})/', $output, $matches);
+        $ip = $_SERVER['REMOTE_ADDR'];
+        $mac = isset($matches[1]) ? $matches[1] : $ip;
+
+        if ($mac != 0) {
+            $s = Space::where('skey', $request->id)->first();
+            $j = SpaceUsers::where('mac_address', $mac)->where('sid', $s->id)->first();
+            if ($j != null) {
+                $jj = User::where('uid', $j->uid)->first();
+                Auth::login($jj);
+
+                if ($s->layout == 2) {
+                    return redirect('/teacher/content_space_view/' . $request->id.'?cid='.$request->cid);
+                } else {
+                    return redirect('/teacher/wall_space_view/' . $request->id.'?cid='.$request->cid);
+                }
+            }
+        }
+
+        $c = DB::table('hub_space')
+            ->join('hub_users', 'hub_space.thr_id', 'hub_users.id')
+            ->where('hub_space.skey', $request->id)
+            ->select('hub_space.*', 'hub_users.name as user', 'hub_users.profile')
+            ->first();
+        //return view('join_space', compact('c'));
+
+        $name = 'Guest' . time();
+
+        $hu = new HubUser();
+        $hu->name = $name;
+        $hu->email = $name;
+        $hu->phone = rand(111111, 99999);
+        $hu->password = rand(111111, 99999);
+        $hu->ins_id = 1;
+        $hu->guest = 1;
+        $hu->save();
+
+        $u = new User();
+        $u->name = $name;
+        $u->email = $name;
+        $u->phone = rand(111111, 99999);
+        $u->password = rand(111111, 99999);
+        $u->ins_id = 1;
+        $u->guest = 1;
+        $u->uid = $hu->id;
+        $u->save();
+
+        Auth::login($u);
+
+        $s = Space::where('skey', $request->id)->first();
+
+        if ($s->layout == 2) {
+            return redirect('/teacher/content_space_view/' . $request->id.'?cid='.$request->cid);
+        } else {
+            return redirect('/teacher/wall_space_view/' . $request->id.'?cid='.$request->cid);
+        }
+    }
+
+    public function space_present(Request $request){
+
     }
 }

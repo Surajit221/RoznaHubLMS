@@ -200,6 +200,17 @@
                                             Report
                                         </a>
                                     </li>
+                                    <li class="list-item">
+                                        <a href="{{ url('teacher/rozna_l_r_reader_report') }}" class="list-link">
+                                            <span class="icon">
+                                                <img src="{{ URL::asset('assets/l_r/images/document-text-dark.svg') }}"
+                                                    alt="Report" class="non-active">
+                                                <img src="{{ URL::asset('assets/l_r/images/document-text.svg') }}"
+                                                    alt="Report" class="active">
+                                            </span>
+                                            Reader Report
+                                        </a>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
@@ -738,8 +749,14 @@
         $(document).on('click', '.r_cover', function() {
             var id = $(this).data('id');
             var uid = $(this).data('uid');
+            var type = $(this).data('type');
+            var path = $(this).data('path');
             if(uid == '{{Auth::user()->uid}}'){
-                window.location = "/teacher/create_resource/step1?id=" + id;
+                if (type == 3) {
+                    window.location = "/teacher/create_resource/step1?id=" + id + "&rid=" + path;
+                }else{
+                    window.location = "/teacher/create_resource/step1?id=" + id;
+                }
             }else{
                 window.location = "/teacher/resource_view?id=" + id;
             }

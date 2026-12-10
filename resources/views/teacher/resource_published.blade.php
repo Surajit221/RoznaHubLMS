@@ -24,6 +24,10 @@
     <title>Rozna Hub</title>
 
     <style>
+        .select2-results__option--disabled {
+            display: none;
+        }
+
         .full_page_overlay {
             position: fixed;
             width: 100%;
@@ -132,13 +136,13 @@
                                                 <select class="form-select form-control custom-select"
                                                     id="content_level" aria-label="Default select example">
                                                     <option value="">--Select Level--</option>
-                                                    <option value="Level 1">Level 1</option>
-                                                    <option value="Level 2">Level 2</option>
-                                                    <option value="Level 3">Level 3</option>
-                                                    <option value="Level 4">Level 4</option>
-                                                    <option value="Level 5">Level 5</option>
-                                                    <option value="Level 6">Level 6</option>
-                                                    <option value="university">University</option>
+                                                    <option value="Level 1">Level 1 (pre-A1)</option>
+                                                    <option value="Level 2">Level 2 (A1)</option>
+                                                    <option value="Level 3">Level 3 (A1-A2)</option>
+                                                    <option value="Level 4">Level 4 (B1 low)</option>
+                                                    <option value="Level 5">Level 5 (B1-B2)</option>
+                                                    <option value="Level 6">Level 6 (B2)</option>
+                                                    <option value="university">University (B2-C1)</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -150,7 +154,8 @@
                                                     id="content_collection" aria-label="Default select example">
                                                     <option value="">--select collection--</option>
                                                     @foreach ($collection as $item)
-                                                        <option value="{{ $item->name }}">{{ $item->name }}
+                                                        <option value="{{ $item->name }}"
+                                                            data-name="{{ $item->name }}">{{ $item->name }}
                                                         </option>
                                                     @endforeach
                                                 </select>
@@ -464,6 +469,7 @@
                 }
 
                 changeCard();
+                changeCollection(res.d.type);
             }
         });
 
@@ -505,10 +511,47 @@
             } else {
                 $('.collection_checkbox').prop('checked', false);
             }
-
+            var type = $('#content_types').val();
+            changeCollection(type);
             updateResourse('collection', collection);
 
         })
+
+        function changeCollection(type) {
+
+            let options = document.querySelectorAll('#content_collection option');
+            let select = document.getElementById('content_collection');
+
+            options.forEach(option => {
+
+                if (option.value === "") {
+                    option.style.display = 'block';
+                    option.disabled = false;
+                    return;
+                }
+
+                let name = option.getAttribute('data-name');
+
+                if (type == "3") {
+
+                    if (name === 'Fiction' || name === 'Non-fiction') {
+                        option.style.display = 'block';
+                        option.disabled = false;
+                    } else {
+                        option.style.display = 'none';
+                        option.disabled = true;
+                    }
+
+                } else {
+                    option.style.display = 'block';
+                    option.disabled = false;
+                }
+
+            });
+
+            // reset selection
+            select.value = "";
+        }
 
         $(document).on('change', '#content_types', function(e) {
             // alert('ok');
@@ -634,35 +677,40 @@
 
         $(document).on('click', '#publish', function(e) {
 
-            $('.full_page_overlay').css('display', 'block');
+            var tt = $('#content_duration').val();
+            if (tt == '' || tt == 0) {
+                Swal.fire({
+                    icon: "error",
+                    title: "Enter Duration (In Min)",
+                })
+            } else {
+                $('.full_page_overlay').css('display', 'block');
+                $.ajax({
+                    type: 'POST',
+                    url: "{{ url('teacher/resource_published') }}",
+                    // dataType: 'json',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        id
+                    },
+                    success: function(res) {
+                        $('.full_page_overlay').css('display', 'none');
+                        console.log(res);
+                        Swal.fire({
+                            position: "top-end",
+                            icon: "success",
+                            title: "Your resource has been published",
+                            showConfirmButton: false,
+                            timer: 1500
+                        });
 
+                        setTimeout(function() {
+                            window.location.href = "{{ url('teacher/my_l_r') }}";
+                        }, 1500);
 
-
-            $.ajax({
-                type: 'POST',
-                url: "{{ url('teacher/resource_published') }}",
-                // dataType: 'json',
-                data: {
-                    _token: '{{ csrf_token() }}',
-                    id
-                },
-                success: function(res) {
-                    $('.full_page_overlay').css('display', 'none');
-                    console.log(res);
-                    Swal.fire({
-                        position: "top-end",
-                        icon: "success",
-                        title: "Your resource has been published",
-                        showConfirmButton: false,
-                        timer: 1500
-                    });
-
-                    setTimeout(function() {
-                        window.location.href = "{{ url('teacher/my_l_r') }}";
-                    }, 1500);
-
-                }
-            })
+                    }
+                })
+            }
         })
     </script>
 </body>

@@ -6,10 +6,12 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\teacher\GroupController;
 use App\Http\Controllers\student\LRController;
 use App\Http\Controllers\MainController;
+use App\Http\Controllers\ReaderController;
 use App\Http\Controllers\SpaceController;
 use App\Http\Controllers\StdSpaceController;
 use App\Http\Controllers\student\StudentController;
 use App\Http\Controllers\teacher\TeacherController;
+use App\Models\Reader;
 use Illuminate\Support\Facades\Artisan;
 
 /*
@@ -27,68 +29,67 @@ use Illuminate\Support\Facades\Artisan;
 //     return view('welcome');
 // });
 
-Route::group(['middleware'=>['disableBackBtn']], function(){
+Route::group(['middleware' => ['disableBackBtn']], function () {
     // Route::group(['middleware'=>['isLoggedIn']], function(){
-        Route::get('/', [IndexController::class, 'index']);
-        Route::match(['get', 'post'], '/signin', [AuthController::class, 'signin']);
-        Route::match(['get', 'post'], '/forget', [AuthController::class, 'forget']);
-        Route::match(['get', 'post'], '/signup', [AuthController::class, 'signup']);
-        Route::get('/get_institute', [AuthController::class, 'get_institute']);
+    Route::get('/', [IndexController::class, 'index']);
+    Route::match(['get', 'post'], '/signin', [AuthController::class, 'signin']);
+    Route::match(['get', 'post'], '/forget', [AuthController::class, 'forget']);
+    Route::match(['get', 'post'], '/signup', [AuthController::class, 'signup']);
+    Route::get('/get_institute', [AuthController::class, 'get_institute']);
     // });
 
-    Route::group(['middleware'=>['userNotLoggedIn']], function(){
+    Route::group(['middleware' => ['userNotLoggedIn']], function () {
         Route::get('/signout', [AuthController::class, 'signout']);
         Route::post('/elevate_Key_check', [MainController::class, 'elevate_Key_check']);
 
         Route::post('/new_post', [SpaceController::class, 'new_post']);
-            Route::post('/load_post', [SpaceController::class, 'load_post']);
-            Route::post('/add_like', [SpaceController::class, 'add_like']);
-            Route::post('/add_comment', [SpaceController::class, 'add_comment']);
-            Route::post('/add_word_cloud', [SpaceController::class, 'add_word_cloud']);
-            Route::post('/del_comment', [SpaceController::class, 'del_comment']);
-            Route::post('/update_comment', [SpaceController::class, 'update_comment']);
-            Route::post('/space_clear', [SpaceController::class, 'space_clear']);
-            Route::post('/space_score_add', [SpaceController::class, 'space_score_add']);
-            Route::post('/post_update', [SpaceController::class, 'post_update']);
-            Route::post('/remove_space_guest', [SpaceController::class, 'remove_space_guest']);
-            Route::get('/space_report/{id}', [SpaceController::class, 'space_report']);
-            Route::get('/post_del', [SpaceController::class, 'post_del']);
-            Route::post('/space_post_color', [SpaceController::class, 'space_post_color']);
-            Route::post('/chcekSpace', [SpaceController::class, 'chcekSpace']);
-            Route::post('/poll_summary', [SpaceController::class, 'poll_summary']);
-            Route::post('/load_post_details', [SpaceController::class, 'load_post_details']);
-            Route::post('/space_wheel_add', [SpaceController::class, 'space_wheel_add']);
-            Route::post('/load_space_wheel', [SpaceController::class, 'load_space_wheel']);
-            Route::post('/space_wheel_import', [SpaceController::class, 'space_wheel_import']);
-            Route::post('/add_scale_statement', [SpaceController::class, 'add_scale_statement']);
-            Route::post('/add_scale_data', [SpaceController::class, 'add_scale_data']);
-            Route::post('/load_full_content', [SpaceController::class, 'load_full_content']);
-            Route::post('/load_content_post', [SpaceController::class, 'load_content_post']);
-            Route::post('/load_post_comment', [SpaceController::class, 'load_post_comment']);
+        Route::post('/load_post', [SpaceController::class, 'load_post']);
+        Route::post('/add_like', [SpaceController::class, 'add_like']);
+        Route::post('/add_comment', [SpaceController::class, 'add_comment']);
+        Route::post('/add_word_cloud', [SpaceController::class, 'add_word_cloud']);
+        Route::post('/del_comment', [SpaceController::class, 'del_comment']);
+        Route::post('/update_comment', [SpaceController::class, 'update_comment']);
+        Route::post('/space_clear', [SpaceController::class, 'space_clear']);
+        Route::post('/space_score_add', [SpaceController::class, 'space_score_add']);
+        Route::post('/post_update', [SpaceController::class, 'post_update']);
+        Route::post('/remove_space_guest', [SpaceController::class, 'remove_space_guest']);
+        Route::get('/space_report/{id}', [SpaceController::class, 'space_report']);
+        Route::get('/post_del', [SpaceController::class, 'post_del']);
+        Route::post('/space_post_color', [SpaceController::class, 'space_post_color']);
+        Route::post('/chcekSpace', [SpaceController::class, 'chcekSpace']);
+        Route::post('/poll_summary', [SpaceController::class, 'poll_summary']);
+        Route::post('/load_post_details', [SpaceController::class, 'load_post_details']);
+        Route::post('/space_wheel_add', [SpaceController::class, 'space_wheel_add']);
+        Route::post('/load_space_wheel', [SpaceController::class, 'load_space_wheel']);
+        Route::post('/space_wheel_import', [SpaceController::class, 'space_wheel_import']);
+        Route::post('/add_scale_statement', [SpaceController::class, 'add_scale_statement']);
+        Route::post('/add_scale_data', [SpaceController::class, 'add_scale_data']);
+        Route::post('/load_full_content', [SpaceController::class, 'load_full_content']);
+        Route::post('/load_content_post', [SpaceController::class, 'load_content_post']);
+        Route::post('/load_post_comment', [SpaceController::class, 'load_post_comment']);
 
-            Route::get('content_space_view/{id}', [SpaceController::class, 'content_space_view']);
-            Route::get('content_del', [SpaceController::class, 'content_del']);
-            Route::post('content_update', [SpaceController::class, 'content_update']);
-            Route::post('contentUpdate', [SpaceController::class, 'contentUpdate']);
-            Route::post('spaceUserUpdate', [SpaceController::class, 'spaceUserUpdate']);
-            Route::post('space_content', [SpaceController::class, 'space_content']);
-            Route::post('load_post_content', [SpaceController::class, 'load_post_content']);
-            Route::post('loadWord', [SpaceController::class, 'loadWord']);
-            Route::post('space_quiz_ans', [SpaceController::class, 'space_quiz_ans']);
-            Route::post('pollQusUpdate', [SpaceController::class, 'pollQusUpdate']);
-            Route::post('pollOptionUpdate', [SpaceController::class, 'pollOptionUpdate']);
-            Route::post('quizOpsupdate', [SpaceController::class, 'quizOpsupdate']);
-            Route::post('quizShortUpdate', [SpaceController::class, 'quizShortUpdate']);
-
+        Route::get('content_space_view/{id}', [SpaceController::class, 'content_space_view']);
+        Route::get('content_del', [SpaceController::class, 'content_del']);
+        Route::post('content_update', [SpaceController::class, 'content_update']);
+        Route::post('contentUpdate', [SpaceController::class, 'contentUpdate']);
+        Route::post('spaceUserUpdate', [SpaceController::class, 'spaceUserUpdate']);
+        Route::post('space_content', [SpaceController::class, 'space_content']);
+        Route::post('load_post_content', [SpaceController::class, 'load_post_content']);
+        Route::post('loadWord', [SpaceController::class, 'loadWord']);
+        Route::post('space_quiz_ans', [SpaceController::class, 'space_quiz_ans']);
+        Route::post('pollQusUpdate', [SpaceController::class, 'pollQusUpdate']);
+        Route::post('pollOptionUpdate', [SpaceController::class, 'pollOptionUpdate']);
+        Route::post('quizOpsupdate', [SpaceController::class, 'quizOpsupdate']);
+        Route::post('quizShortUpdate', [SpaceController::class, 'quizShortUpdate']);
     });
 });
 
 
-Route::prefix('/student')->namespace('App\Http\Controllers\student')->group(function(){
+Route::prefix('/student')->namespace('App\Http\Controllers\student')->group(function () {
 
-    Route::group(['middleware'=>['disableBackBtn']], function(){
+    Route::group(['middleware' => ['disableBackBtn']], function () {
 
-        Route::group(['middleware'=>['userNotLoggedIn']], function(){
+        Route::group(['middleware' => ['userNotLoggedIn']], function () {
             Route::get('dashboard', 'StudentController@index');
             Route::get('my_courses', [StudentController::class, 'my_courses']);
             Route::get('course_view/{id}', [StudentController::class, 'course_view']);
@@ -138,17 +139,15 @@ Route::prefix('/student')->namespace('App\Http\Controllers\student')->group(func
             Route::post('pollOptionUpdate', [StdSpaceController::class, 'pollOptionUpdate']);
             Route::post('quizOpsupdate', [StdSpaceController::class, 'quizOpsupdate']);
             Route::post('quizShortUpdate', [StdSpaceController::class, 'quizShortUpdate']);
-
         });
-
     });
 });
 
-Route::prefix('/teacher')->namespace('App\Http\Controllers\teacher')->group(function(){
+Route::prefix('/teacher')->namespace('App\Http\Controllers\teacher')->group(function () {
 
-    Route::group(['middleware'=>['disableBackBtn']], function(){
+    Route::group(['middleware' => ['disableBackBtn']], function () {
 
-        Route::group(['middleware'=>['userNotLoggedIn']], function(){
+        Route::group(['middleware' => ['userNotLoggedIn']], function () {
 
             Route::resources([
                 'group' => GroupController::class,
@@ -216,6 +215,8 @@ Route::prefix('/teacher')->namespace('App\Http\Controllers\teacher')->group(func
             Route::get('subtitle', 'TeacherController@subtitle');
             Route::post('generate_question', 'TeacherController@generate_question');
             Route::get('/lr_report_view/{id}', [LRController::class, 'lr_report_view']);
+            Route::post('/generateReader', [TeacherController::class, 'generateReader']);
+
 
             Route::post('resource_published', 'TeacherController@resource_published');
             Route::get('resource_question', 'TeacherController@resource_question');
@@ -235,6 +236,7 @@ Route::prefix('/teacher')->namespace('App\Http\Controllers\teacher')->group(func
             Route::post('/search_student', [TeacherController::class, 'search_student']);
             Route::get('/rozna_l_r_assignment_report', [TeacherController::class, 'rozna_l_r_assignment_report']);
             Route::get('/rozna_l_r_assignment_report_view', [TeacherController::class, 'rozna_l_r_assignment_report_view']);
+            Route::get('/rozna_l_r_reader_report', [TeacherController::class, 'rozna_l_r_reader_report']);
             Route::get('/lr_student_assign', [TeacherController::class, 'lr_student_assign']);
             Route::get('/lr_assign_delete', [TeacherController::class, 'lr_assign_delete']);
             Route::post('/assign_student_list', [TeacherController::class, 'assign_student_list']);
@@ -293,7 +295,6 @@ Route::prefix('/teacher')->namespace('App\Http\Controllers\teacher')->group(func
 
             Route::get('space_join', [SpaceController::class, 'space_join']);
         });
-
     });
 });
 
@@ -301,6 +302,7 @@ Route::get('/resources_like', [MainController::class, 'resources_like']);
 Route::get('/load_media', [MainController::class, 'load_media']);
 Route::post('/file_upload', [MainController::class, 'file_upload']);
 Route::get('/space_view', [MainController::class, 'space_view']);
+Route::get('space_content_view', [SpaceController::class, 'space_content_view']);
 Route::post('/space_join', [MainController::class, 'space_join']);
 Route::get('/rozna_space_check', [MainController::class, 'rozna_space_check']);
 Route::get('/send_cursor', [MainController::class, 'send_cursor']);
@@ -318,7 +320,15 @@ Route::post('/live_activity_join', [MainController::class, 'live_activity_join']
 Route::get('/guest', [MainController::class, 'guest']);
 Route::post('/guest_login', [MainController::class, 'guest_login']);
 
+Route::post('/space/space_present', [MainController::class, 'space_present']);
+
 Route::get('generate_question2', [TeacherController::class, 'generate_question2']);
+
+Route::get('/admin/reader', function () {
+    return view('teacher.reader');
+});
+
+Route::get('/reader/{id}', [ReaderController::class, 'reader_view']);
 
 Route::get('/config', function () {
     Artisan::call('cache:clear');
@@ -326,6 +336,5 @@ Route::get('/config', function () {
     Artisan::call('view:clear');
     //Artisan::call('migrate:refresh');
     //Artisan::call('storage:link');
-     echo 'Clear cache';
+    echo 'Clear cache';
 });
-

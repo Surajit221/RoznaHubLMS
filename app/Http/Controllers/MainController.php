@@ -101,6 +101,22 @@ class MainController extends Controller
         );
     }
 
+    public function qr_data_download(Request $request)
+    {
+        return response()->streamDownload(
+            function () {
+                echo QrCode::size(200)
+                    ->format('png')
+                    ->merge('/storage/app/favicon.png')
+                    ->generate('https://lms.roznahub.com/space_view?id=' . $_GET['data']);
+            },
+            'space-invitaion-qr-code.png',
+            [
+                'Content-Type' => 'image/png',
+            ]
+        );
+    }
+
     public function space_view(Request $request)
     {
 
@@ -682,15 +698,15 @@ class MainController extends Controller
         if ($request->token == env('API_TOKEN')) {
             $error = true;
             $user = HubUser::where('email', $request->email)->first();
-            if($user != null){
-                if(Hash::check($request->password, $user->password)){
+            if ($user != null) {
+                if (Hash::check($request->password, $user->password)) {
                     $error = false;
                     $msg = 'Login success';
                     return compact('user', 'error', 'msg');
-                }else{
+                } else {
                     $msg = 'Incorrect Password';
                 }
-            }else{
+            } else {
                 $msg = 'User not found';
             }
 
@@ -704,7 +720,7 @@ class MainController extends Controller
             $error = true;
             $msg = '';
             $user = HubUser::where('email', $request->email)->first();
-            if($user == null){
+            if ($user == null) {
                 $h = new HubUser();
                 $h->name = $request->name;
                 $h->email = $request->email;
@@ -714,7 +730,7 @@ class MainController extends Controller
                 $h->save();
 
                 $msg = 'Register successfull';
-            }else{
+            } else {
                 $msg = 'Email address already exists';
             }
 
@@ -722,12 +738,14 @@ class MainController extends Controller
         }
     }
 
-    public function imageUpload(Request $request){
-        $path = 'storage/'.$request->file->store('media', 'public');
+    public function imageUpload(Request $request)
+    {
+        $path = 'storage/' . $request->file->store('media', 'public');
         return asset($path);
     }
 
-    public function institite_list(Request $request){
+    public function institite_list(Request $request)
+    {
         $data = DB::table('hub_users')->where('type', 3)->where('status', 1)->get();
         return compact('data');
     }
@@ -760,15 +778,17 @@ class MainController extends Controller
         return $response;
     }
 
-    public function text(){
+    public function text()
+    {
         $u = User::where('uid', 1)->first();
         Auth::login($u);
         return redirect('/teacher/dashboard');
     }
 
-    public function password_resend(Request $request){
+    public function password_resend(Request $request)
+    {
         $user = HubUser::find($request->id);
-        if($user == null){
+        if ($user == null) {
             return "No user";
         }
         $user->password = Hash::make($request->password);
@@ -783,5 +803,43 @@ class MainController extends Controller
         $sub = 'Welcome to RoznaHub';
         //return $c;
         Mail::to($user->email)->send(new PasswordSend($data, $sub));
+    }
+
+    public function space_present(Request $request)
+    {
+        $data = '';
+        if ($request->cid) {
+            $con = DB::table('space_content')
+                ->leftJoin('hub_users', 'hub_users.id', '=', 'space_content.uid')
+                ->leftJoin('hub_space', 'hub_space.id', '=', 'space_content.sid')
+                ->where('space_content.id', $request->cid)
+                ->select('space_content.*', 'hub_users.name', 'hub_users.profile', 'hub_space.like_btn', 'hub_space.comment', 'hub_space.rating', 'hub_space.check_btn', 'hub_space.check_value', 'hub_space.thr_id')
+                ->orderBy('indexing', 'asc')
+                ->get();
+        } else {
+            $con = DB::table('space_content')
+                ->leftJoin('hub_users', 'hub_users.id', '=', 'space_content.uid')
+                ->leftJoin('hub_space', 'hub_space.id', '=', 'space_content.sid')
+                ->where('sid', $request->id)
+                ->select('space_content.*', 'hub_users.name', 'hub_users.profile', 'hub_space.like_btn', 'hub_space.comment', 'hub_space.rating', 'hub_space.check_btn', 'hub_space.check_value', 'hub_space.thr_id')
+                ->orderBy('indexing', 'asc')
+                ->get();
+        }
+        $s = Space::find($request->id);
+        foreach ($con as $c) {
+            $data .= ' <a href="https://your-link-here.com" class="content-card d-block">';
+            if($c->type==1){
+                $data .= '<img src="' . $c->content . '" class="img-fluid rounded w-100 content-img" alt="explore image">';
+            }else if($c->type==2){
+                $data .= '<iframe class="youtube_player" src="https://www.youtube.com/embed/' . $c->content . '" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>';
+            }
+
+            $data .= '<div class="content-text">
+            ' . $c->description . '
+            </div>
+        </a>';
+        }
+
+        return compact('data');
     }
 }

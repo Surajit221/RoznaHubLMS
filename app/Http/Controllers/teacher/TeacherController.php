@@ -299,7 +299,7 @@ class TeacherController extends Controller
             //                                     target="_blank">';
             // }
 
-            $data .= '<a href="/teacher/edit_course/'.$r['id'].'">';
+            $data .= '<a href="/teacher/edit_course/' . $r['id'] . '">';
 
             $data .= '<div class="card-light">
                             <div class="card-img">
@@ -1122,13 +1122,13 @@ class TeacherController extends Controller
         $couse_count = count($course);
         if ($couse_count > 0) {
             $default_o = DB::table('hub_course')->where('thr_id', $user_id)->where('default_one', 1)->first();
-            if($default_o != null){
+            if ($default_o != null) {
                 $default_one = $default_o->id;
             }
             if ($course_id == null) {
                 $get_first_course = DB::table('hub_course')->where('thr_id', $user_id)->orderBy('id', 'asc')->first();
                 $search_course_id = $get_first_course->id;
-                if($default_o != null){
+                if ($default_o != null) {
                     $search_course_id = $default_o->id;
                 }
             } else {
@@ -1155,10 +1155,10 @@ class TeacherController extends Controller
         $s = Space::find($request->id);
         //return $s;
         $space = new Space();
-        $space->name = $s->name .' Copy';
+        $space->name = $s->name . ' Copy';
         $space->thr_id = Auth::user()->uid;
         $space->cid = $request->cid;
-        $space->skey = 'RS'. rand(1111111,9999999);
+        $space->skey = 'RS' . rand(1111111, 9999999);
         $space->description = $s->description;
         $space->layout = $s->layout;
         $space->post = $s->post;
@@ -1172,7 +1172,7 @@ class TeacherController extends Controller
         $space->save();
 
         $n = DB::table('space_content')->where('sid', $request->id)->get();
-        foreach($n as $r){
+        foreach ($n as $r) {
             $t = new  SpaceContent();
             $t->description = $r->description;
             $t->type = $r->type;
@@ -1186,8 +1186,8 @@ class TeacherController extends Controller
             $t->status = 0;
             $t->save();
 
-            $c= DB::table('space_scales')->where('cid', $r->id)->get();
-            foreach($c as $rr){
+            $c = DB::table('space_scales')->where('cid', $r->id)->get();
+            foreach ($c as $rr) {
                 $cc = new SpaceScale();
                 $cc->sid = $space->id;
                 $cc->cid = $t->id;
@@ -1226,7 +1226,7 @@ class TeacherController extends Controller
                 $space = new Space();
                 $space->name = $data['title'];
                 $space->thr_id = $user_id;
-                $space->skey = 'RS'. rand(1111111,9999999);
+                $space->skey = 'RS' . rand(1111111, 9999999);
                 $space->cid = $data['course_id'];
                 $space->description = $data['description'];
                 $space->layout = $data['space_type'];
@@ -2163,7 +2163,7 @@ class TeacherController extends Controller
                     ->where('resource_likes.uid', $uid);
             } else {
                 $resource = DB::table('lr_resources')
-                ->join('hub_users', 'lr_resources.user_id', '=', 'hub_users.id')
+                    ->join('hub_users', 'lr_resources.user_id', '=', 'hub_users.id')
 
                     ->select('hub_users.name as user_name', 'lr_resources.*');
             }
@@ -2203,8 +2203,8 @@ class TeacherController extends Controller
                 $io = HubCollection::where('name', $r->collection)->first();
                 $cicon = 'https://placehold.co/40';
                 $cicon = asset('/assets/l_r/images/favicon.png');
-                if($io != null){
-                    $cicon = 'https://roznahub.com/admin/hub/'.$io->icon;
+                if ($io != null) {
+                    $cicon = 'https://roznahub.com/admin/hub/' . $io->icon;
                 }
                 if ($r->type == 1) {
                     $type = '<span class="badge-orange">Audio</span>';
@@ -2221,22 +2221,23 @@ class TeacherController extends Controller
             </ul>
             </div>
                     <div class="card-img">
-                        <img class="r_cover" data-id="' . $r->id . '" data-uid="' . $r->user_id . '" src="' . $cover . '" alt="General Knowledge">
-
-                        <div class="favorite-badge">';
+                        <img class="r_cover" data-id="' . $r->id . '" data-type="' . $r->type . '" data-path="' . $r->path . '" data-uid="' . $r->user_id . '" src="' . $cover . '" alt="General Knowledge">';
+                        if (Auth::user()->type == 2) {
+                        $data .= '<div class="favorite-badge">';
                 if ($ll2 > 0) {
                     $data .= '<a><img src="' . url('assets/l_r/images/icon/heart_fill.png') . '" data-id="' . $r->id . '" data-action="0" class="r_fev" width="20" srcset="" style="height: 20px"></a>';
                 } else {
                     $data .= '<a><img src="' . url('assets/l_r/images/icon/heart.png') . '" data-id="' . $r->id . '" data-action="1" class="r_fev" width="20" srcset="" style="height: 20px"></a>';
                 }
                 $data .= '</div>
-                        <div class="three-dot-badge">
+                <div class="three-dot-badge">
                             <a class="popupBtn" data-id="' . $r->id . '"><img src="' . url('assets/l_r/images/icon/three-dot-vertical.svg') . '" width="20" srcset=""></a>
                         </div>
                         <div class="watched-badge">
                             <span class="icon text-white"><img src="' . url('assets/l_r/images/icon/white-eye.svg') . '" alt="watch">' . $r->views . '</span>
-                        </div>
-                    </div>
+                        </div>';
+            }
+                   $data .= ' </div>
                     <div class="card-content">
                         <div class="d-flex justify-content-between mb-3">
                             <div>
@@ -2265,7 +2266,7 @@ class TeacherController extends Controller
 
                         <div class="mb-4" style="display: flex; justify-content: space-between;">
                             <span class="badge-skyblue">' . $r->category . '</span>
-                            <img src="'.$cicon.'" style="height: 40px; width: 40px; border-radius: 20px; object-fit: cover;">
+                            <img src="' . $cicon . '" style="height: 40px; width: 40px; border-radius: 20px; object-fit: cover;">
                         </div>
                         <div class="d-flex justify-content-between  flex-wrap profile_info">
                             <p>Created By: <span>' . $r->user_name . '</span>
@@ -2320,7 +2321,7 @@ class TeacherController extends Controller
         $data2 = '';
         foreach ($v as $r) {
             $k = DB::table('resources_videos')->where('rid', $r->id)->where('aid', $request->aid)->count();
-            $ck = ($k==0)?'':'checked';
+            $ck = ($k == 0) ? '' : 'checked';
             $data .= '<div class="col-lg-3 col-md-6">
                 <div class="d-inline-block image-video position-relative mb-3">
                     <img class="img-fluid rounded" src="' . $r->cover . '" style="width: 480px; height: 160px;">
@@ -2330,7 +2331,7 @@ class TeacherController extends Controller
                             width="44" height="44">
                     </a>
                     <div class="form-check video_ck">
-                    <input class="form-check-input youtube_video_box" type="checkbox" value="" id="flexCheckDefault" data-id="' . $r->id . '" '.$ck.'>
+                    <input class="form-check-input youtube_video_box" type="checkbox" value="" id="flexCheckDefault" data-id="' . $r->id . '" ' . $ck . '>
                     <label class="form-check-label" for="flexCheckDefault">
 
                     </label>
@@ -2342,11 +2343,11 @@ class TeacherController extends Controller
 
         foreach ($v2 as $r) {
             $k = DB::table('resources_videos')->where('rid', $r->id)->where('aid', $request->aid)->count();
-            $ck = ($k==0)?'':'checked';
+            $ck = ($k == 0) ? '' : 'checked';
             $data2 .= '<div class="col-lg-3 col-md-6">
 
                 <div class="d-inline-block image-video position-relative mb-3">
-                    <img class="img-fluid rounded" src="' . $r->cover . '" style="width: 480px; height: 160px;" '.$ck.'>
+                    <img class="img-fluid rounded" src="' . $r->cover . '" style="width: 480px; height: 160px;" ' . $ck . '>
                     <a href="https://www.youtube.com/watch?v=' . $r->path . '" target="_blank">
                         <img class="img-fluid icon"
                             src="' . url('assets/l_r/images/gridicons_play.svg') . '"
@@ -2401,10 +2402,10 @@ class TeacherController extends Controller
         if ($request->remove == 1) {
             $r = ResourcesVideos::find($request->id);
             $r->delete();
-        }else if ($request->remove == 2) {
+        } else if ($request->remove == 2) {
             $r = DB::table('resources_videos')->where('aid', $request->aid)->where('rid', $request->id)->delete();
-           // $r->delete();
-        }else {
+            // $r->delete();
+        } else {
             $r = new ResourcesVideos();
             $r->aid = $request->aid;
             $r->rid = $request->id;
@@ -2602,6 +2603,248 @@ class TeacherController extends Controller
 
         return view('teacher.rozna_l_r_report_view', compact('as', 'std', 'att'));
     }
+
+    public function rozna_l_r_reader_report(Request $request){
+
+        $user_id = Auth::user()->uid;
+        $data = $resource = DB::table('lr_resources')
+        ->join('hub_users', 'lr_resources.user_id', '=', 'hub_users.id')
+        ->where('lr_resources.user_id', $user_id)
+        ->get();
+
+        $course = $course = DB::table('hub_course')->where('thr_id', $user_id)->orderBy('id', 'asc')->get();
+
+        return view('teacher.rozna_l_r_reader_report', compact('data', 'course'));
+    }
+
+    public function generateReader(Request $request)
+    {
+        set_time_limit(300);
+        $level = $request->level;
+        $title = $request->title;
+
+        $wordCount = $request->word_count;
+
+        $prompt = "
+            Design and implement an interactive digital graded reader module for RoznaHub.
+
+            CEFR Level: $level
+            Reader Title: $title
+            Total Word Count: $wordCount
+
+            The reader must follow extensive reading principles using simple controlled English.
+            Sentences should contain about 8-10 words.
+
+            Use RoznaHub brand colors:
+            #203964
+            #008080
+            #FF5443
+            #66428A
+            #F5772D
+            #FFC300
+
+            Structure:
+            1. Cover Page
+            2. Pre-reading prompt
+            3. Cultural context page
+            4. Illustrated reading pages
+            5. Final glossary page
+
+            Total pages: about 20.
+
+            Include:
+            - Hero images
+            - Two-column layouts
+            - Vocabulary hover tooltips
+            - Slide-out glossary panel
+            - Audio narration using SpeechSynthesis API
+            - Navigation buttons (Previous, Next, Audio, Mute, Glossary)
+            - Page progress indicator
+
+            Technology stack:
+            HTML
+            TailwindCSS
+            Vanilla JavaScript
+
+            Output should be a complete HTML reader module.
+            ";
+
+        $apiKey = env('OPENAI_API_KEY');
+        $data = [
+            "model" => "gpt-5",
+            "input" => $prompt
+        ];
+
+        $ch = curl_init();
+
+        curl_setopt_array($ch, [
+            CURLOPT_URL => "https://api.openai.com/v1/responses",
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 180,
+            CURLOPT_POST => true,
+            CURLOPT_HTTPHEADER => [
+                "Content-Type: application/json",
+                "Authorization: Bearer " . $apiKey
+            ],
+            CURLOPT_POSTFIELDS => json_encode($data)
+        ]);
+
+        $response = curl_exec($ch);
+
+        if (curl_errno($ch)) {
+            echo 'cURL Error: ' . curl_error($ch);
+        }
+
+
+
+
+
+        return $response;
+    }
+
+    private function callOpenAI($prompt)
+    {
+        $apiKey = env('OPENAI_API_KEY');
+
+        $data = [
+            "model" => "gpt-5-mini",
+            "input" => $prompt
+        ];
+
+        $ch = curl_init();
+
+        curl_setopt_array($ch, [
+            CURLOPT_URL => "https://api.openai.com/v1/responses",
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_POST => true,
+            CURLOPT_TIMEOUT => 120,
+            CURLOPT_CONNECTTIMEOUT => 30,
+            CURLOPT_HTTPHEADER => [
+                "Authorization: Bearer $apiKey",
+                "Content-Type: application/json"
+            ],
+            CURLOPT_POSTFIELDS => json_encode($data)
+        ]);
+
+        $response = curl_exec($ch);
+
+        if (curl_errno($ch)) {
+            return ['error' => curl_error($ch)];
+        }
+
+        curl_close($ch);
+
+        return json_decode($response, true);
+    }
+
+    public function generateOutline(Request $request)
+    {
+        set_time_limit(120);
+
+        $title = $request->title;
+        $level = $request->level;
+
+        $prompt = "
+Create a structured outline for a CEFR $level graded reader.
+
+Title: $title
+Total pages: 20
+
+Return JSON:
+{
+ \"title\":\"\",
+ \"level\":\"\",
+ \"pages\":[
+  {\"page\":1,\"type\":\"cover\",\"title\":\"\"},
+  {\"page\":2,\"type\":\"pre-reading\",\"title\":\"\"},
+  {\"page\":3,\"type\":\"culture\",\"title\":\"\"},
+  {\"page\":4,\"type\":\"reading\",\"title\":\"\"}
+ ]
+}
+";
+
+        $result = $this->callOpenAI($prompt);
+
+        return response()->json($result);
+    }
+
+    public function generateVocabulary(Request $request)
+    {
+        $topic = $request->topic;
+        $level = $request->level;
+
+        $prompt = "
+Generate 20 CEFR $level vocabulary words.
+
+Topic: $topic
+
+Return JSON:
+{
+ \"vocabulary\":[
+  {\"word\":\"\",\"definition\":\"\"}
+ ]
+}
+";
+
+        $result = $this->callOpenAI($prompt);
+
+        return response()->json($result);
+    }
+
+    public function generatePage(Request $request)
+{
+    set_time_limit(120);
+
+    $title = $request->title;
+    $level = $request->level;
+    $page = $request->page;
+
+    $prompt = "
+Write page $page of a CEFR $level graded reader.
+
+Title: $title
+Word count: 80
+
+Rules:
+- sentences 8–10 words
+- present simple
+- simple vocabulary
+
+Return JSON:
+{
+ \"page\":$page,
+ \"title\":\"\",
+ \"text\":\"\",
+ \"image_prompt\":\"\"
+}
+";
+
+    $result = $this->callOpenAI($prompt);
+
+    return response()->json($result);
+}
+
+public function generateGlossary(Request $request)
+{
+    $words = implode(", ", $request->words);
+
+    $prompt = "
+Create glossary definitions for these words:
+
+$words
+
+Return JSON:
+{
+ \"glossary\":[
+  {\"word\":\"\",\"definition\":\"\"}
+ ]
+}
+";
+
+    $result = $this->callOpenAI($prompt);
+
+    return response()->json($result);
+}
 
     public function search_student(Request $request)
     {
@@ -2844,7 +3087,9 @@ class TeacherController extends Controller
         } else {
             $error = 0;
             foreach ($res->data as $r) {
-                $subtitles .= $r->text . ' ';
+                if (isset($r->text)) {
+                    $subtitles .= $r->text . ' ';
+                }
             }
             //$subtitles = $res;
             //$subtitles = $res->data;
@@ -3043,7 +3288,7 @@ class TeacherController extends Controller
             CURLOPT_POSTFIELDS => json_encode($payload),
             CURLOPT_HTTPHEADER => array(
                 'Content-Type: application/json',
-                'Authorization: Bearer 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'
+                'Authorization: Bearer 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'
             ),
         ));
 
@@ -3062,49 +3307,49 @@ class TeacherController extends Controller
 
         // Print the extracted JSON strings
         foreach ($jsonStrings as $r) {
-            echo $r. "\n";
+            echo $r . "\n";
             $data = json_decode($r, true);
             $answer = '';
             $op = '';
             $answer_text = $data['answer'];
 
 
-            if($request->question_type == 'multiple_choice'){
-            $options = $data['options'];
+            if ($request->question_type == 'multiple_choice') {
+                $options = $data['options'];
 
                 $ops = [
                     "A" => $options[0],
                     "B" => $options[1],
                     "C" => $options[2],
-                    "D" => $options[3]
+                    "D" => $options[3]??""
                 ];
                 $op = json_encode($ops);
-                if($answer_text == $options[0]){
+                if ($answer_text == $options[0]) {
                     $answer = 'A';
                 }
-                if($answer_text == $options[1]){
+                if ($answer_text == $options[1]) {
                     $answer = 'B';
                 }
-                if($answer_text == $options[2]){
+                if ($answer_text == $options[2]) {
                     $answer = 'C';
                 }
-                if($answer_text == $options[3]){
+                if ($answer_text == $options[3]) {
                     $answer = 'D';
                 }
             }
 
-            if($request->question_type == 'true_false'){
+            if ($request->question_type == 'true_false') {
                 $op = '{"A":"True","B":"False"}';
-                if($answer_text == true || $answer_text == 'True'){
+                if ($answer_text == true || $answer_text == 'True') {
                     $answer = 'A';
-                }else{
+                } else {
                     $answer = 'B';
                 }
             }
 
 
-            if($request->question_type == 'short_answer'){
-                $op = '{"A":"'.$answer_text.'"}';
+            if ($request->question_type == 'short_answer') {
+                $op = '{"A":"' . $answer_text . '"}';
                 $answer = 'A';
             }
 
@@ -3314,7 +3559,7 @@ class TeacherController extends Controller
                     <p>
                     <input type="hidden" value="A" id="mcq_answer-11">
                     <input type="hidden" value="gjg" id="mcq_answer_text-11">
-                    <input type="radio" class="mcq_answer" data-key="A" data-id="' . $r->id . '" name="mcq-1" id="mcq-' . $r->id . '_ans-1" value="mcq-' . $r->id . '_ans-1" ' . $ck1 . '>
+                    <input type="radio" class="mcq_answer" data-key="A" data-id="' . $r->id . '" name="mcq-' . $r->id . '" id="mcq-' . $r->id . '_ans-1" value="mcq-' . $r->id . '_ans-1" ' . $ck1 . '>
                     <label for="mcq-1_ans-1">A. <label class="op_edit" data-id="' . $r->id . '" data-op="A" contenteditable>' . $op->A . '</label></label>
                     </p>
                 </div>
@@ -3405,9 +3650,9 @@ class TeacherController extends Controller
 
     public function resource_qus_del(Request $request)
     {
-        if($request->all){
+        if ($request->all) {
             $q = DB::table('lr_questions')->where('resource_id', $request->id)->delete();
-        }else{
+        } else {
             $q = ResourceQuestion::find($request->id);
             $q->delete();
         }
@@ -3437,24 +3682,24 @@ class TeacherController extends Controller
             if ($request->op) {
                 $options = json_decode($q->options);
                 $options_a = $options->A;
-                if($q->answer == $request->op){
+                if ($q->answer == $request->op) {
                     $q->answer_text = $request->text;
                 }
-                if(isset($options->B)){
+                if (isset($options->B)) {
                     $options_b = $options->B;
                     $options_c = $options->C;
                     $options_d = $options->D;
 
-                    if($request->op == 'A'){
+                    if ($request->op == 'A') {
                         $options_a = $request->text;
                     }
-                    if($request->op == 'B'){
+                    if ($request->op == 'B') {
                         $options_b = $request->text;
                     }
-                    if($request->op == 'C'){
+                    if ($request->op == 'C') {
                         $options_c = $request->text;
                     }
-                    if($request->op == 'D'){
+                    if ($request->op == 'D') {
                         $options_d = $request->text;
                     }
                     $ops = [
@@ -3466,7 +3711,7 @@ class TeacherController extends Controller
 
                     $op = json_encode($ops);
                     $q->options = $op;
-                }else{
+                } else {
                     $ops = [
                         "A" => $request->text
                     ];

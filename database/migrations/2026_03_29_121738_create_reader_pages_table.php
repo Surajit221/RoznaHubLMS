@@ -13,11 +13,13 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('space_polls', function (Blueprint $table) {
+        Schema::create('reader_pages', function (Blueprint $table) {
             $table->id();
-            $table->string('uid');
-            $table->string('cid');
-            $table->integer('answer');
+            $table->foreignId('reader_id')->constrained()->onDelete('cascade');
+            $table->integer('page_number');
+            $table->string('title');
+            $table->longText('content');
+            $table->text('image_prompt')->nullable();
             $table->timestamps();
         });
     }
@@ -29,6 +31,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('space_polls');
+        Schema::dropIfExists('reader_pages');
     }
 };

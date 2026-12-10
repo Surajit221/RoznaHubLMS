@@ -13,10 +13,11 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('resources_students', function (Blueprint $table) {
+        Schema::create('readers', function (Blueprint $table) {
             $table->id();
-            $table->string('std_id');
-            $table->string('aid');
+            $table->string('title');
+            $table->string('level');
+            $table->string('topic')->nullable();
             $table->timestamps();
         });
     }
@@ -28,6 +29,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('resources_students');
+        Schema::dropIfExists('readers');
     }
 };
